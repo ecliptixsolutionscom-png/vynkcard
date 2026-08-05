@@ -7,12 +7,33 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Container, Reveal, SectionHeading } from "./primitives";
 
+
 const details = [
-  { icon: Phone, label: "+91 98765 43210", sub: "Mon–Sat, 10am – 7pm IST" },
-  { icon: Mail, label: "hello@vynkcard.com", sub: "Replies within 4 hours" },
-  { icon: MessageCircle, label: "WhatsApp support", sub: "Instant chat with our team" },
-  { icon: MapPin, label: "Ecliptix Solutions", sub: "3rd Floor, Tech Park, Bengaluru 560103" },
-  { icon: Clock, label: "Average delivery: 48 hours", sub: "Priority queue available" },
+  {
+    icon: Phone,
+    label: "+91 9227165991",
+    sub: "Mon–Sat, 10am – 7pm IST",
+  },
+  {
+    icon: Mail,
+    label: "vynkcard@gmail.com",
+    sub: "Replies within 4 hours",
+  },
+  {
+    icon: MessageCircle,
+    label: "WhatsApp Support",
+    sub: "+91 9227165991",
+  },
+  {
+    icon: MapPin,
+    label: "Vynk Card",
+    sub: "Samanvay Sequence, 311, Ambe School Rd, Suncity, Manjalpur, Vadodara, Gujarat 390011",
+  },
+  {
+    icon: Clock,
+    label: "Average delivery: 48 hours",
+    sub: "Priority queue available",
+  },
 ];
 
 export function Consultation() {
@@ -36,15 +57,31 @@ export function Consultation() {
                     <c.icon className="size-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-medium">{c.label}</p>
-                    <p className="text-xs text-muted-foreground">{c.sub}</p>
-                  </div>
+  <p className="text-sm font-medium">{c.label}</p>
+
+  {c.icon === MapPin ? (
+    <a
+      href="https://maps.google.com/?q=Samanvay+Sequence,+311,+Ambe+School+Rd,+Suncity,+Manjalpur,+Vadodara,+Gujarat+390011"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-xs text-muted-foreground hover:text-primary transition-colors"
+    >
+      {c.sub}
+    </a>
+  ) : (
+    <p className="text-xs text-muted-foreground">{c.sub}</p>
+  )}
+</div>
                 </div>
               ))}
               <div className="grid-lines mt-8 h-44 overflow-hidden rounded-2xl border border-border bg-card/25">
-                <div className="halo flex h-full items-center justify-center text-xs text-muted-foreground">
-                  Google Maps • Ecliptix Solutions HQ
-                </div>
+                <iframe
+  title="Vynk Card Office"
+  src="https://www.google.com/maps?q=Samanvay+Sequence,+311,+Ambe+School+Rd,+Suncity,+Manjalpur,+Vadodara,+Gujarat+390011&output=embed"
+  className="h-full w-full rounded-2xl border-0"
+  loading="lazy"
+  allowFullScreen
+/>
               </div>
             </Reveal>
           </div>
@@ -82,7 +119,7 @@ export function Consultation() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="c-phone">Phone</Label>
-                  <Input id="c-phone" required placeholder="+91 98765 43210" />
+                  <Input id="c-phone" required placeholder="9227165991" />
                 </div>
               </div>
               <div className="space-y-2">

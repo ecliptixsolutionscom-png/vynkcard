@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { FaWhatsapp } from "react-icons/fa";
 
 import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
@@ -131,8 +132,19 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+
+      {/* Floating WhatsApp Button */}
+      <a
+        href="https://wa.me/919227165991?text=Hi%20Vynk,%20I%20want%20to%20know%20more%20about%20your%20Digital%20Business%20Card."
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-[9999] flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl transition-all duration-300 hover:scale-110 hover:shadow-green-500/40"
+        aria-label="Chat on WhatsApp"
+      >
+        <FaWhatsapp size={34} />
+      </a>
+
       <Toaster position="top-center" />
     </QueryClientProvider>
   );
