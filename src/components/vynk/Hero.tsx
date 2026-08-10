@@ -75,7 +75,12 @@ export function Hero() {
             className="absolute size-[3px] rounded-full bg-primary/50"
             style={{ left: p.left, top: p.top }}
             animate={{ y: [0, -40, 0], opacity: [0, 0.8, 0] }}
-            transition={{ duration: p.duration, delay: p.delay, repeat: Infinity, ease: "easeInOut" }}
+            transition={{
+              duration: p.duration,
+              delay: p.delay,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
           />
         ))}
       </div>
@@ -89,11 +94,7 @@ export function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/70 px-3.5 py-1.5 text-xs text-muted-foreground"
           >
             <ShieldCheck className="size-3.5 text-primary" />
-<<<<<<< HEAD
             One Smart Card. Endless Connections.
-=======
-            Done-for-you service — not a DIY card builder
->>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
           </motion.span>
 
           <motion.h1
@@ -171,7 +172,11 @@ export function Hero() {
             <Reveal key={s.label} delay={i * 0.06}>
               <div className="h-full rounded-[20px] border border-border bg-card/70 p-5 text-center shadow-[0_10px_30px_-20px_rgb(10_61_145/0.5)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/35">
                 <p className="font-display text-3xl font-semibold text-primary md:text-4xl">
-                  {"text" in s && s.text ? s.text : <Counter value={s.value!} suffix={s.suffix ?? ""} />}
+                  {"text" in s && s.text ? (
+                    s.text
+                  ) : (
+                    <Counter value={s.value!} suffix={s.suffix ?? ""} />
+                  )}
                 </p>
                 <p className="mt-1.5 text-xs leading-snug text-muted-foreground md:text-sm">
                   {s.label}
