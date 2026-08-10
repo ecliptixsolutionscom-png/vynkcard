@@ -89,7 +89,11 @@ export function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/70 px-3.5 py-1.5 text-xs text-muted-foreground"
           >
             <ShieldCheck className="size-3.5 text-primary" />
+<<<<<<< HEAD
             One Smart Card. Endless Connections.
+=======
+            Done-for-you service — not a DIY card builder
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
           </motion.span>
 
           <motion.h1

@@ -10,6 +10,7 @@ const views = [
   { id: "qr", label: "QR preview", icon: QrCode },
 ] as const;
 
+<<<<<<< HEAD
 type Template = {
   name: string;
   type?: string;
@@ -29,6 +30,11 @@ const templates: Template[] = [
     thumbnail: "/projects/ecliptix-solutions.png",
     cardUrl: "https://ecliptixsolutions.vynkcard.com/",
   },
+=======
+const templates = [
+  { name: "Mehta Interiors", type: "Luxury theme", metric: "412 leads / 90 days" },
+  { name: "Dr. Rhea Kapoor", type: "Medical theme", metric: "1.2k appointments booked" },
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
   { name: "Saffron Kitchen", type: "Restaurant theme", metric: "Menu scanned 8.4k times" },
   { name: "Vertex Legal", type: "Lawyer theme", metric: "68% consultation rate" },
   { name: "Nova Studio", type: "Agency theme", metric: "3.1× enquiry growth" },
@@ -125,17 +131,22 @@ export function Showcase() {
           </Reveal>
           <div className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] lg:grid lg:grid-cols-3 lg:overflow-visible">
             {templates.map((w, i) => (
+<<<<<<< HEAD
               <Reveal
                 key={w.name}
                 delay={(i % 3) * 0.07}
                 className="min-w-[280px] snap-start lg:min-w-0"
               >
+=======
+              <Reveal key={w.name} delay={(i % 3) * 0.07} className="min-w-[280px] snap-start lg:min-w-0">
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
                 <motion.div
                   whileHover={{ y: -8, rotateX: 3, rotateY: -3 }}
                   transition={{ type: "spring", stiffness: 250, damping: 20 }}
                   className="group relative h-full overflow-hidden rounded-3xl border border-border bg-card/30"
                 >
                   <div className="halo relative flex h-52 items-center justify-center overflow-hidden">
+<<<<<<< HEAD
                     {w.thumbnail ? (
                       <img
                         src={w.thumbnail}
@@ -189,12 +200,36 @@ export function Showcase() {
                           <ExternalLink className="size-3.5" /> Visit card
                         </span>
                       )}
+=======
+                    <div className="w-28 rounded-2xl border border-border bg-background/90 p-3 shadow-[var(--shadow-soft)] transition-transform duration-700 group-hover:scale-105">
+                      <div className="h-3 w-10 rounded-full bg-[image:var(--gradient-brand)]" />
+                      <div className="mt-3 h-2 w-16 rounded-full bg-muted" />
+                      <div className="mt-1.5 h-2 w-12 rounded-full bg-muted/60" />
+                      <div className="mt-3 grid grid-cols-3 gap-1">
+                        {Array.from({ length: 6 }).map((_, k) => (
+                          <div key={k} className="h-4 rounded bg-secondary" />
+                        ))}
+                      </div>
+                    </div>
+                    <div className="absolute inset-0 flex items-center justify-center gap-2 bg-background/70 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+                      <span className="inline-flex items-center gap-1.5 rounded-xl border border-border px-3 py-1.5 text-xs">
+                        <Eye className="size-3.5" /> Live preview
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3 py-1.5 text-xs text-primary-foreground">
+                        <ExternalLink className="size-3.5" /> Visit card
+                      </span>
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
                     </div>
                   </div>
                   <div className="border-t border-border p-5">
                     <h4 className="font-semibold">{w.name}</h4>
+<<<<<<< HEAD
                     {w.type ? <p className="text-xs text-muted-foreground">{w.type}</p> : null}
                     {w.metric ? <p className="mt-3 text-xs text-primary">{w.metric}</p> : null}
+=======
+                    <p className="text-xs text-muted-foreground">{w.type}</p>
+                    <p className="mt-3 text-xs text-primary">{w.metric}</p>
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
                   </div>
                 </motion.div>
               </Reveal>
@@ -204,4 +239,8 @@ export function Showcase() {
       </Container>
     </section>
   );
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239

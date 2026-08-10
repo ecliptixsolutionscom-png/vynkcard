@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Container } from "./primitives";
 import { Logo } from "./Logo";
 
+<<<<<<< HEAD
 const linkClass =
   "inline-block py-0.5 text-sm text-muted-foreground transition-colors hover:text-foreground";
 
@@ -41,6 +42,14 @@ const groups = [
       { label: "GDPR", slug: "gdpr" },
     ],
   },
+=======
+const groups = [
+  { title: "Quick links", links: ["Why Vynk", "Features", "How it works", "Pricing", "FAQ"] },
+  { title: "Company", links: ["About Ecliptix", "Careers", "Press", "Partners"] },
+  { title: "Resources", links: ["Blog", "Case studies", "Templates", "Guides"] },
+  { title: "Support", links: ["Help centre", "Track application", "Contact", "Status"] },
+  { title: "Legal", links: ["Privacy Policy", "Terms of Service", "Refund Policy", "GDPR"] },
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
 ];
 
 function WhatsAppIcon() {
@@ -122,6 +131,7 @@ export function Footer() {
                 <p className="text-[11px] font-semibold tracking-[0.2em] uppercase">{g.title}</p>
                 <ul className="mt-5 space-y-3">
                   {g.links.map((l) => (
+<<<<<<< HEAD
                     <li key={l.label}>
                       {"hash" in l ? (
                         <Link to="/" hash={l.hash} className={linkClass}>
@@ -136,6 +146,12 @@ export function Footer() {
                           {l.label}
                         </Link>
                       )}
+=======
+                    <li key={l}>
+                      <span className="cursor-pointer text-sm text-muted-foreground transition-colors hover:text-foreground">
+                        {l}
+                      </span>
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
                     </li>
                   ))}
                 </ul>
@@ -145,6 +161,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
+<<<<<<< HEAD
           <p>
             © {new Date().getFullYear()} Vynk Card — Powered by{" "}
             <a
@@ -157,6 +174,9 @@ export function Footer() {
             </a>
             .
           </p>
+=======
+          <p>© {new Date().getFullYear()} Vynk Card — Powered by Ecliptix Solutions.</p>
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
           <p>Designed &amp; managed in India. Delivered worldwide.</p>
         </div>
       </Container>

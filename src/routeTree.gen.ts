@@ -10,26 +10,34 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+<<<<<<< HEAD
 import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+=======
+import { Route as OnboardingRouteImport } from './routes/onboarding'
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+<<<<<<< HEAD
 const SlugRoute = SlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+=======
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
+<<<<<<< HEAD
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -54,10 +62,21 @@ export interface FileRoutesByTo {
   '/onboarding': typeof OnboardingRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
+=======
+
+export interface FileRoutesByFullPath {
+  '/': typeof IndexRoute
+  '/onboarding': typeof OnboardingRoute
+}
+export interface FileRoutesByTo {
+  '/': typeof IndexRoute
+  '/onboarding': typeof OnboardingRoute
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+<<<<<<< HEAD
   '/$slug': typeof SlugRoute
   '/onboarding': typeof OnboardingRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -69,14 +88,28 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to: '/' | '/$slug' | '/onboarding' | '/blog/$slug' | '/blog'
   id: '__root__' | '/' | '/$slug' | '/onboarding' | '/blog/$slug' | '/blog/'
+=======
+  '/onboarding': typeof OnboardingRoute
+}
+export interface FileRouteTypes {
+  fileRoutesByFullPath: FileRoutesByFullPath
+  fullPaths: '/' | '/onboarding'
+  fileRoutesByTo: FileRoutesByTo
+  to: '/' | '/onboarding'
+  id: '__root__' | '/' | '/onboarding'
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+<<<<<<< HEAD
   SlugRoute: typeof SlugRoute
   OnboardingRoute: typeof OnboardingRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
+=======
+  OnboardingRoute: typeof OnboardingRoute
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
 }
 
 declare module '@tanstack/react-router' {
@@ -88,6 +121,7 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+<<<<<<< HEAD
     '/$slug': {
       id: '/$slug'
       path: '/$slug'
@@ -95,6 +129,8 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+=======
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
     '/onboarding': {
       id: '/onboarding'
       path: '/onboarding'
@@ -102,6 +138,7 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
+<<<<<<< HEAD
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -116,15 +153,21 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+=======
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+<<<<<<< HEAD
   SlugRoute: SlugRoute,
   OnboardingRoute: OnboardingRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
+=======
+  OnboardingRoute: OnboardingRoute,
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

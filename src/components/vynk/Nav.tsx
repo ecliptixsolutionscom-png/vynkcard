@@ -46,7 +46,11 @@ export function Nav() {
               <a
                 key={l.href}
                 href={l.href}
+<<<<<<< HEAD
                 className="relative text-[16.5px] text-muted-foreground transition-colors hover:text-foreground"
+=======
+                className="relative text-sm text-muted-foreground transition-colors hover:text-foreground"
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
               >
                 {l.label}
               </a>
@@ -54,6 +58,7 @@ export function Nav() {
           </div>
 
           <div className="hidden items-center gap-3 lg:flex">
+<<<<<<< HEAD
             <Button
               variant="ghost"
               size="sm"
@@ -63,6 +68,12 @@ export function Nav() {
               <a href="#contact">Book consultation</a>
             </Button>
             <Button size="sm" asChild className="rounded-2xl text-[15px]">
+=======
+            <Button variant="ghost" size="sm" asChild>
+              <a href="#contact">Book consultation</a>
+            </Button>
+            <Button size="sm" asChild className="rounded-2xl">
+>>>>>>> 252d0355b51a2154cd9c2ac311198128b1491239
               <Link to="/onboarding">Create My Card</Link>
             </Button>
           </div>
