@@ -54,6 +54,11 @@ const templates: Template[] = [
     thumbnail: "/projects/parth-ram.png",
     cardUrl: "https://parthram.vynkcard.com/",
   },
+  {
+    name: "Enreach Global Inc.",
+    thumbnail: "/projects/enreach-global.png",
+    cardUrl: "https://enreachglobal.vynkcard.com/",
+  },
 ];
 
 const highlights = [
