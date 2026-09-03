@@ -59,6 +59,11 @@ const templates: Template[] = [
     thumbnail: "/projects/enreach-global.png",
     cardUrl: "https://enreachglobal.vynkcard.com/",
   },
+  {
+    name: "Gajera Biraj",
+    thumbnail: "/projects/gajera-biraj.png",
+    cardUrl: "https://gajerabiraj.vynkcard.com/",
+  },
 ];
 
 const highlights = [
