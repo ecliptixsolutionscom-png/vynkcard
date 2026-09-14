@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">QR business card networking</title>
+  <desc id="desc">A phone scanning a QR business card during a professional meeting.</desc>
+  <rect width="1200" height="630" fill="#08111f"/>
+  <rect x="125" y="150" width="430" height="280" rx="30" fill="#f8fafc"/>
+  <path d="M180 205h70v70h-70zm115 0h70v70h-70zm115 0h70v70h-70zM180 320h70v70h-70zm115 58h70v70h-70zm115-58h70v70h-70z" fill="#0f172a"/>
+  <rect x="690" y="85" width="295" height="465" rx="42" fill="#020617" stroke="#38bdf8" stroke-opacity=".4" stroke-width="4"/>
+  <rect x="720" y="135" width="235" height="345" rx="26" fill="#e0f2fe"/>
+  <path d="M758 175h160v160H758z" fill="#f8fafc"/>
+  <path d="M782 199h35v35h-35zm58 0h35v35h-35zm-58 58h35v35h-35zm87 87h35v35h-35zm-58-29h35v35h-35z" fill="#0f172a"/>
+  <path d="M595 290c55-80 115-118 180-114" fill="none" stroke="#22d3ee" stroke-width="10" stroke-linecap="round"/>
+  <text x="120" y="92" fill="#f8fafc" font-family="Arial, sans-serif" font-size="50" font-weight="700">Scan. Save. Connect.</text>
+</svg>

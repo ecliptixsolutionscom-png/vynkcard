@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none" role="img" aria-label="VynkCard insight cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1120"/>
+      <stop offset="1" stop-color="#141f3d"/>
+    </linearGradient>
+    <linearGradient id="accGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="120"/></filter>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#ffffff" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="160" cy="520" r="260" fill="#10b981" opacity="0.2" filter="url(#blur)"/>
+  <circle cx="1060" cy="110" r="240" fill="#34d399" opacity="0.16" filter="url(#blur)"/>
+  <text x="600" y="82" text-anchor="middle" fill="#8fa0bf" font-family="Arial, sans-serif" font-size="26" letter-spacing="12">DIGITAL VS TRADITIONAL</text>
+
+  <g transform="translate(600 330)">
+    <g transform="translate(-175 -15)">
+      <rect x="-100" y="-150" width="200" height="300" rx="40" fill="#0d1730" stroke="#2c3e66" stroke-width="2"/>
+      <rect x="-90" y="-140" width="180" height="280" rx="30" fill="#0b1526"/>
+      <rect x="-70" y="-112" width="112" height="112" rx="14" fill="#0d1730" stroke="#10b981" stroke-width="2"/>
+      <rect x="-63" y="-105" width="15" height="15" rx="3" fill="#f8fafc"/><rect x="5" y="-105" width="15" height="15" rx="3" fill="#f8fafc"/><rect x="-29" y="-71" width="15" height="15" rx="3" fill="#f8fafc"/><rect x="-63" y="-37" width="15" height="15" rx="3" fill="#f8fafc"/><rect x="5" y="-37" width="15" height="15" rx="3" fill="#f8fafc"/>
+      <rect x="-70" y="24" width="140" height="16" rx="8" fill="#24355c"/>
+      <rect x="-70" y="48" width="100" height="16" rx="8" fill="#1d2c4e"/>
+    </g>
+    <g transform="translate(175 -15) rotate(-3)">
+      <rect x="-100" y="-150" width="200" height="300" rx="16" fill="#e6ecf7"/>
+      <rect x="-70" y="-120" width="40" height="40" rx="10" fill="#10b981"/>
+      <rect x="-70" y="-60" width="140" height="16" rx="8" fill="#b8c6db"/>
+      <rect x="-70" y="-32" width="116" height="16" rx="8" fill="#c3d0e2"/>
+      <rect x="-70" y="20" width="140" height="10" rx="5" fill="#c3d0e2"/>
+      <rect x="-70" y="40" width="140" height="10" rx="5" fill="#c3d0e2"/>
+      <rect x="-70" y="60" width="92" height="10" rx="5" fill="#c3d0e2"/>
+    </g>
+    <circle cx="0" cy="-8" r="74" fill="#0b1120" stroke="#10b981" stroke-width="3"/>
+    <text x="0" y="14" text-anchor="middle" fill="#10b981" font-family="Arial, sans-serif" font-size="64" font-weight="bold">VS</text>
+  </g>
+  <text x="600" y="568" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="30" font-weight="bold" letter-spacing="14">VYNK CARD</text>
+  <rect x="540" y="590" width="120" height="6" rx="3" fill="url(#accGrad)"/>
+</svg>
