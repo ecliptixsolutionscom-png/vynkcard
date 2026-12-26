@@ -29,7 +29,7 @@ import {
   type Article,
   type ArticleBlock,
 } from "@/lib/blog";
-import { Logo } from "./Logo";
+import { Nav } from "./Nav";
 import { Container, Eyebrow, Magnetic, Reveal } from "./primitives";
 
 const featuredArticle = articles.find((article) => article.slug === "digital-business-card-guide");
@@ -78,7 +78,7 @@ function ArticleImage({ article, eager = false }: { article: Article; eager?: bo
   );
 }
 
-function ArticleCard({ article, eager = false }: { article: Article; eager?: boolean }) {
+export function ArticleCard({ article, eager = false }: { article: Article; eager?: boolean }) {
   return (
     <Link
       to="/blog/$slug"
@@ -156,7 +156,7 @@ function NewsletterCta() {
     <section className="pb-14 md:pb-20">
       <Container>
         <Reveal>
-          <div className="gradient-ring relative overflow-hidden rounded-[32px] border border-border bg-[linear-gradient(150deg,var(--primary),oklch(0.477_0.208_262.2))] px-8 py-12 text-primary-foreground md:px-14 md:py-16">
+          <div className="gradient-ring relative overflow-hidden rounded-[32px] border border-border bg-[linear-gradient(150deg,var(--primary),oklch(0.55_0.18_28))] px-8 py-12 text-primary-foreground md:px-14 md:py-16">
             <span className="halo pointer-events-none absolute inset-0" />
             <span className="pointer-events-none absolute -top-32 left-1/3 size-[420px] rounded-full bg-accent/25 blur-[140px]" />
             <div className="relative mx-auto max-w-2xl text-center">
@@ -223,7 +223,7 @@ function CreateCardCta() {
     <section className="pb-14 md:pb-20">
       <Container>
         <Reveal>
-          <div className="relative overflow-hidden rounded-[32px] border border-border bg-[linear-gradient(160deg,var(--primary),oklch(0.32_0.19_262))] px-8 py-12 text-center text-primary-foreground md:px-14 md:py-16">
+          <div className="relative overflow-hidden rounded-[32px] border border-border bg-[linear-gradient(160deg,var(--primary),oklch(0.55_0.18_28))] px-8 py-12 text-center text-primary-foreground md:px-14 md:py-16">
             <span className="halo pointer-events-none absolute inset-0" />
             <span className="pointer-events-none absolute -top-24 right-1/4 size-[360px] rounded-full bg-accent/25 blur-[120px]" />
             <div className="relative mx-auto max-w-2xl">
@@ -281,19 +281,9 @@ export function BlogPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="px-6 pt-6 lg:px-10">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-          >
-            <ArrowLeft className="size-4" /> Back to VynkCard
-          </Link>
-          <Logo compact />
-        </div>
-      </header>
+      <Nav />
 
-      <section className="relative overflow-hidden pt-14 pb-10 md:pt-20 md:pb-14">
+      <section className="relative overflow-hidden pt-32 pb-10 md:pt-36 md:pb-14">
         <div className="mesh-bg pointer-events-none absolute inset-0" />
         <div className="grid-lines pointer-events-none absolute inset-0 [mask-image:radial-gradient(60%_50%_at_50%_0%,black,transparent)]" />
         <Container className="relative">
@@ -448,19 +438,15 @@ export function ArticlePage({ article }: { article: Article }) {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="px-6 pt-6 lg:px-10">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between">
-          <Link
-            to="/blog"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-          >
-            <ArrowLeft className="size-4" /> Back to Blog
-          </Link>
-          <Logo compact />
-        </div>
-      </header>
+      <Nav />
 
-      <article className="mx-auto w-full max-w-4xl px-4 pt-8 pb-10 md:pt-12">
+      <article className="mx-auto w-full max-w-4xl px-4 pt-32 pb-10 md:pt-36">
+        <Link
+          to="/blog"
+          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+        >
+          <ArrowLeft className="size-4" /> Back to Blog
+        </Link>
         <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
@@ -600,7 +586,7 @@ function Block({ block }: { block: ArticleBlock }) {
       );
     case "cta":
       return (
-        <div className="mt-10 rounded-[24px] border border-border bg-[linear-gradient(150deg,var(--primary),oklch(0.477_0.208_262.2))] p-7 text-primary-foreground md:p-9">
+        <div className="mt-10 rounded-[24px] border border-border bg-[linear-gradient(150deg,var(--primary),oklch(0.55_0.18_28))] p-7 text-primary-foreground md:p-9">
           <h3 className="font-display text-xl font-semibold md:text-2xl">{block.title}</h3>
           {block.desc ? (
             <p className="mt-2.5 text-sm leading-relaxed text-primary-foreground/80">

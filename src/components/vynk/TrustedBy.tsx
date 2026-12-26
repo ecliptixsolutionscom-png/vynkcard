@@ -15,7 +15,7 @@ export function TrustedBy() {
   return (
     <section className="border-y border-border py-8">
       <Container>
-        <p className="text-center text-[11px] tracking-[0.28em] text-muted-foreground uppercase">
+        <p className="text-center text-xs tracking-[0.28em] text-muted-foreground uppercase">
           Trusted by 1,240+ businesses worldwide
         </p>
         <div className="relative mt-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
@@ -23,7 +23,7 @@ export function TrustedBy() {
             {[...brands, ...brands].map((b, i) => (
               <span
                 key={`${b}-${i}`}
-                className="font-display text-lg font-medium whitespace-nowrap text-muted-foreground/60 transition-colors hover:text-primary"
+                className="font-display text-xl font-medium whitespace-nowrap text-muted-foreground/60 transition-colors hover:text-primary"
               >
                 {b}
               </span>

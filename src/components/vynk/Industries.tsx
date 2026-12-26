@@ -16,7 +16,7 @@ import { Container, Reveal, SectionHeading } from "./primitives";
 
 const industries = [
   { icon: Stethoscope, label: "Clinics & Doctors" },
-  { icon: UtensilsCrossed, label: "Restaurants & Cafés" },
+  { icon: UtensilsCrossed, label: "Restaurants & Cafes" },
   { icon: Scale, label: "Lawyers & CAs" },
   { icon: Building2, label: "Corporates" },
   { icon: Code2, label: "Developers & IT" },
@@ -31,11 +31,11 @@ const industries = [
 
 export function Industries() {
   return (
-    <section className="py-14 md:py-20">
+    <section id="industries" className="scroll-mt-28 py-14 md:py-20">
       <Container>
         <SectionHeading
           eyebrow="Industries"
-          title={<>Tailored for the way your industry sells</>}
+          title={<>One platform. Thousands of identities.</>}
           subtitle="Every theme, section and call-to-action is arranged around how your customers decide."
         />
         <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">

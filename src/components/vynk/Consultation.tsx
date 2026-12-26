@@ -88,44 +88,55 @@ export function Consultation() {
 
           <Reveal delay={0.15}>
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
                 const form = e.currentTarget;
+                const fields = new FormData(form);
                 setSending(true);
-                setTimeout(() => {
-                  setSending(false);
+                try {
+                  const response = await fetch("/api/lead", {
+                    method: "POST",
+                    headers: { "content-type": "application/json" },
+                    body: JSON.stringify({ ...Object.fromEntries(fields), source: "consultation" }),
+                  });
+                  if (!response.ok) throw new Error("Consultation submission failed");
                   toast.success("Enquiry received", {
                     description: "Our team will contact you within 4 business hours.",
                   });
                   form.reset();
-                }, 900);
+                } catch {
+                  toast.error("We couldn't send your enquiry. Please try again or contact us directly.");
+                } finally {
+                  setSending(false);
+                }
               }}
               className="gradient-ring space-y-4 rounded-3xl border border-border bg-card/40 p-8 backdrop-blur-xl"
             >
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="c-name">Full name</Label>
-                  <Input id="c-name" required maxLength={100} placeholder="Aarav Mehta" />
+                  <Input id="c-name" name="name" required maxLength={100} placeholder="Aarav Mehta" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="c-company">Company</Label>
-                  <Input id="c-company" maxLength={100} placeholder="Mehta Interiors" />
+                  <Input id="c-company" name="company" maxLength={100} placeholder="Mehta Interiors" />
                 </div>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="c-email">Business email</Label>
-                  <Input id="c-email" type="email" required placeholder="you@company.com" />
+                  <Input id="c-email" name="email" type="email" required maxLength={191} placeholder="you@company.com" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="c-phone">Phone</Label>
-                  <Input id="c-phone" required placeholder="9227165991" />
+                  <Input id="c-phone" name="phone" type="tel" required maxLength={64} placeholder="9227165991" />
                 </div>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="c-msg">How can we help?</Label>
                 <Textarea
                   id="c-msg"
+                  name="message"
                   rows={5}
                   maxLength={1000}
                   placeholder="Tell us about your business and what you'd like your card to do."

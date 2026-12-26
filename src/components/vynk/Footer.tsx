@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { subscribeToNewsletter } from "@/lib/blog";
 import { Container } from "./primitives";
 import { Logo } from "./Logo";
 
@@ -59,6 +61,8 @@ function WhatsAppIcon() {
 }
 
 export function Footer() {
+  const [subscribing, setSubscribing] = useState(false);
+
   return (
     <footer className="border-t border-border pt-14 pb-8">
       <Container>
@@ -72,11 +76,20 @@ export function Footer() {
               Ecliptix Solutions.
             </p>
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
                 const form = e.currentTarget;
-                toast.success("Subscribed", { description: "Watch your inbox for card tips." });
-                form.reset();
+                const email = String(new FormData(form).get("email") ?? "");
+                setSubscribing(true);
+                try {
+                  if (!(await subscribeToNewsletter(email))) throw new Error("Subscription failed");
+                  toast.success("Newsletter signup received");
+                  form.reset();
+                } catch {
+                  toast.error("We couldn't save your signup. Please try again.");
+                } finally {
+                  setSubscribing(false);
+                }
               }}
               className="mt-7 flex gap-2"
             >
@@ -85,12 +98,14 @@ export function Footer() {
               </label>
               <Input
                 id="footer-email"
+                name="email"
                 type="email"
                 required
+                maxLength={191}
                 placeholder="Work email"
-                className="rounded-2xl"
+                className="min-w-0 rounded-2xl"
               />
-              <Button type="submit" className="rounded-2xl">
+              <Button type="submit" className="rounded-2xl" disabled={subscribing}>
                 Subscribe
               </Button>
             </form>

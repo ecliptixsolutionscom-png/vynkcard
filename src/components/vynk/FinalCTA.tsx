@@ -1,54 +1,45 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, PlayCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container, Magnetic, Reveal } from "./primitives";
 import { AnimatedQR } from "./DeviceMock";
 
 export function FinalCTA() {
   return (
-    <section className="pb-14 md:pb-20">
+    <section className="pb-16 md:pb-24">
       <Container>
         <Reveal>
-          <div className="gradient-ring relative overflow-hidden rounded-[32px] border border-border bg-[linear-gradient(150deg,var(--primary),oklch(0.477_0.208_262.2))] text-primary-foreground px-8 py-12 md:px-14 md:py-16">
+          <div className="gradient-ring relative overflow-hidden rounded-[40px] border border-border bg-card/45 px-8 py-14 text-center shadow-[var(--shadow-elevated)] md:px-14 md:py-20">
             <span className="halo pointer-events-none absolute inset-0" />
-            <span className="pointer-events-none absolute -top-32 left-1/3 size-[420px] rounded-full bg-accent/25 blur-[140px]" />
-            <div className="relative grid items-center gap-10 lg:grid-cols-[1.4fr_0.6fr]">
-              <div>
-                <h2 className="font-display text-3xl leading-[1.08] font-semibold text-balance md:text-[3.25rem]">
-                  One QR. One Smart Business Identity.
-                </h2>
-                <p className="mt-5 max-w-xl text-primary-foreground/75 md:text-lg">
-                  Submit your business information today and our studio will design, build and
-                  publish your premium Vynk Card — live in as little as 48 hours.
-                </p>
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <Magnetic>
-                    <Button
-                      size="lg"
-                      asChild
-                      className="group rounded-2xl bg-background px-7 text-primary hover:bg-background/90"
-                    >
-                      <Link to="/onboarding">
-                        Create My Vynk Card
-                        <ArrowRight className="ml-1 size-4 transition-transform group-hover:translate-x-1" />
-                      </Link>
-                    </Button>
-                  </Magnetic>
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    asChild
-                    className="rounded-2xl border-primary-foreground/35 bg-transparent px-7 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
-                  >
-                    <a href="#contact">Book free consultation</a>
+            <span className="pointer-events-none absolute -top-32 left-1/2 size-[480px] -translate-x-1/2 rounded-full bg-primary/20 blur-[140px]" />
+            <div className="relative mx-auto max-w-4xl">
+              <p className="text-xs font-semibold tracking-[0.24em] text-accent uppercase">
+                Ready when you are
+              </p>
+              <h2 className="mt-5 font-editorial text-[3.25rem] leading-[0.92] font-medium text-balance md:text-[6rem]">
+                Your next introduction should be digital.
+              </h2>
+              <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+                Build a professional digital identity that is always ready to connect, showcase and
+                convert.
+              </p>
+              <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+                <Magnetic>
+                  <Button size="lg" asChild className="group rounded-full px-7">
+                    <Link to="/create">
+                      Create Your VynkCard
+                      <ArrowRight className="ml-1 size-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
                   </Button>
-                </div>
+                </Magnetic>
+                <Button size="lg" variant="outline" asChild className="rounded-full px-7">
+                  <a href="#showcase">
+                    <PlayCircle className="mr-1 size-4" /> View Live Demo
+                  </a>
+                </Button>
               </div>
-              <div className="mx-auto w-40 lg:mx-0 lg:ml-auto">
+              <div className="mx-auto mt-12 w-36">
                 <AnimatedQR />
-                <p className="mt-4 text-center text-[11px] tracking-[0.2em] text-primary-foreground/70 uppercase">
-                  Scan the future
-                </p>
               </div>
             </div>
           </div>

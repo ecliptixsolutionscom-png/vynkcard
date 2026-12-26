@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Smartphone, Monitor, QrCode, ExternalLink, Eye } from "lucide-react";
+import { Smartphone, Monitor, QrCode, ArrowRight } from "lucide-react";
 import { Container, Reveal, SectionHeading } from "./primitives";
 import { AnimatedQR, DesktopMock, PhoneMock } from "./DeviceMock";
 
@@ -12,65 +12,73 @@ const views = [
 
 type Template = {
   name: string;
-  type?: string;
-  metric?: string;
-  thumbnail?: string;
-  cardUrl?: string;
+  type: string;
+  thumbnail: string;
+  cardUrl: string;
 };
 
 const templates: Template[] = [
   {
     name: "Lifeline Engisurg Pvt. Ltd.",
+    type: "Healthcare equipment",
     thumbnail: "/projects/lifeline-engisurg.png",
     cardUrl: "https://lifelineengisurg.vynkcard.com/",
   },
   {
     name: "Ecliptix Solutions",
+    type: "Technology services",
     thumbnail: "/projects/ecliptix-solutions.png",
     cardUrl: "https://ecliptixsolutions.vynkcard.com/",
   },
   {
     name: "Dr. Alpesh Kavad",
+    type: "Medical professional",
     thumbnail: "/projects/dr-alpesh-kavad.png",
     cardUrl: "https://drapleshkavad.vynkcard.com/",
   },
   {
     name: "Kishor Kavad",
+    type: "Professional profile",
     thumbnail: "/projects/kishor-kavad.png",
     cardUrl: "https://kishorkavad.vynkcard.com/",
   },
   {
     name: "Sanjay Hadiya",
+    type: "Professional services",
     thumbnail: "/projects/sanjay-hadiya.png",
     cardUrl: "https://sanjayhadiya.vynkcard.com/",
   },
   {
     name: "Spine X Chiropractic",
+    type: "Wellness and care",
     thumbnail: "/projects/spinex.png",
     cardUrl: "https://spinex.vynkcard.com/",
   },
   {
     name: "Parth Ram",
+    type: "Personal brand",
     thumbnail: "/projects/parth-ram.png",
     cardUrl: "https://parthram.vynkcard.com/",
   },
   {
     name: "Enreach Global Inc.",
+    type: "Global business",
     thumbnail: "/projects/enreach-global.png",
     cardUrl: "https://enreachglobal.vynkcard.com/",
   },
   {
     name: "Gajera Biraj",
+    type: "Professional identity",
     thumbnail: "/projects/gajera-biraj.png",
     cardUrl: "https://gajerabiraj.vynkcard.com/",
   },
 ];
 
 const highlights = [
-  "Call, WhatsApp, Email or Save Contact — every action is live",
-  "Portfolio, products, gallery and downloads in one scroll",
-  "Appointment booking and Google Maps built in",
-  "Loads in under a second on any phone",
+  "Call, WhatsApp, Email and Save Contact actions remain live",
+  "Portfolio, products, gallery and downloads in one structured scroll",
+  "Appointment booking, enquiries and Google Maps built in",
+  "Fast, mobile-first cards with QR sharing and analytics",
 ];
 
 export function Showcase() {
@@ -80,12 +88,12 @@ export function Showcase() {
     <section id="showcase" className="scroll-mt-28 py-14 md:py-20">
       <Container>
         <SectionHeading
-          eyebrow="Live demo"
-          title={<>Try a real Vynk Card right here</>}
-          subtitle="This is exactly what your clients receive after scanning your QR code."
+          eyebrow="VYNKCARD SHOWCASE"
+          title={<>Digital identities, built for real businesses.</>}
+          subtitle="Explore a selection of VynkCards designed and published for professionals, businesses and brands across industries."
         />
 
-        <div className="mt-8 grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="mt-8 grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
           <Reveal>
             <div className="flex flex-wrap gap-2">
               {views.map((v) => (
@@ -106,7 +114,7 @@ export function Showcase() {
             <ul className="mt-6 space-y-3.5">
               {highlights.map((h) => (
                 <li key={h} className="flex gap-3 text-sm text-muted-foreground">
-                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
                   {h}
                 </li>
               ))}
@@ -114,7 +122,7 @@ export function Showcase() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="gradient-ring relative grid min-h-[520px] place-items-center rounded-[32px] border border-border bg-card/25 p-8">
+            <div className="gradient-ring relative grid min-h-[520px] grid-cols-1 place-items-center rounded-[32px] border border-border bg-card/25 p-3 sm:p-8">
               <span className="halo pointer-events-none absolute inset-0 rounded-[32px]" />
               <AnimatePresence mode="wait">
                 <motion.div
@@ -131,7 +139,7 @@ export function Showcase() {
                     <div className="mx-auto max-w-[260px] text-center">
                       <AnimatedQR />
                       <p className="mt-5 text-sm text-muted-foreground">
-                        Print-ready QR pack in SVG, PNG and PDF — every scan tracked.
+                        Print-ready QR pack in SVG, PNG and PDF with scan tracking.
                       </p>
                     </div>
                   ) : null}
@@ -141,91 +149,60 @@ export function Showcase() {
           </Reveal>
         </div>
 
-        <div className="mt-12">
+        <div className="mt-16">
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h3 className="font-display text-2xl font-semibold md:text-3xl">
-                  Cards we have designed and published
+                <p className="text-xs font-semibold tracking-[0.24em] text-accent uppercase">
+                  05 - Real cards
+                </p>
+                <h3 className="mt-4 font-editorial text-4xl leading-[0.96] font-medium md:text-6xl">
+                  Digital identities, built for real businesses.
                 </h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  A small selection from the 1,240+ smart identities delivered by our studio.
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
+                  Explore how businesses across industries turn their professional identity into a
+                  connected digital experience.
                 </p>
               </div>
             </div>
           </Reveal>
-          <div className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] lg:grid lg:grid-cols-3 lg:overflow-visible">
+          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-7">
             {templates.map((w, i) => (
-              <Reveal
-                key={w.name}
-                delay={(i % 3) * 0.07}
-                className="min-w-[280px] snap-start lg:min-w-0"
-              >
+              <Reveal key={w.name} delay={(i % 3) * 0.07}>
                 <motion.div
-                  whileHover={{ y: -8, rotateX: 3, rotateY: -3 }}
+                  whileHover={{ y: -6 }}
                   transition={{ type: "spring", stiffness: 250, damping: 20 }}
-                  className="group relative h-full overflow-hidden rounded-3xl border border-border bg-card/30"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-border bg-card/55 shadow-[var(--shadow-glass)] transition-colors duration-300 hover:border-primary/35"
                 >
-                  <div className="halo relative flex h-52 items-center justify-center overflow-hidden">
-                    {w.thumbnail ? (
-                      <img
-                        src={w.thumbnail}
-                        alt={`${w.name} live digital business card preview`}
-                        width={1920}
-                        height={918}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="w-28 rounded-2xl border border-border bg-background/90 p-3 shadow-[var(--shadow-soft)] transition-transform duration-700 group-hover:scale-105">
-                        <div className="h-3 w-10 rounded-full bg-[image:var(--gradient-brand)]" />
-                        <div className="mt-3 h-2 w-16 rounded-full bg-muted" />
-                        <div className="mt-1.5 h-2 w-12 rounded-full bg-muted/60" />
-                        <div className="mt-3 grid grid-cols-3 gap-1">
-                          {Array.from({ length: 6 }).map((_, k) => (
-                            <div key={k} className="h-4 rounded bg-secondary" />
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    <div className="absolute inset-0 flex items-center justify-center gap-2 bg-background/70 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
-                      {w.cardUrl ? (
-                        <a
-                          href={w.cardUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Live preview of ${w.name}`}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-border px-3 py-1.5 text-xs transition-colors hover:border-primary/40 hover:text-foreground"
-                        >
-                          <Eye className="size-3.5" /> Live preview
-                        </a>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-xl border border-border px-3 py-1.5 text-xs">
-                          <Eye className="size-3.5" /> Live preview
-                        </span>
-                      )}
-                      {w.cardUrl ? (
-                        <a
-                          href={w.cardUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Visit ${w.name} card`}
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3 py-1.5 text-xs text-primary-foreground transition-opacity hover:opacity-90"
-                        >
-                          <ExternalLink className="size-3.5" /> Visit card
-                        </a>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3 py-1.5 text-xs text-primary-foreground">
-                          <ExternalLink className="size-3.5" /> Visit card
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <div className="border-t border-border p-5">
-                    <h4 className="font-semibold">{w.name}</h4>
-                    {w.type ? <p className="text-xs text-muted-foreground">{w.type}</p> : null}
-                    {w.metric ? <p className="mt-3 text-xs text-primary">{w.metric}</p> : null}
+                  <a
+                    href={w.cardUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${w.name} VynkCard`}
+                    className="halo relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-secondary/45 p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  >
+                    <img
+                      src={w.thumbnail}
+                      alt={`${w.name} VynkCard digital business card`}
+                      width={1920}
+                      height={918}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                    />
+                  </a>
+                  <div className="flex flex-1 flex-col border-t border-border p-6">
+                    <h4 className="text-xl font-semibold">{w.name}</h4>
+                    <p className="mt-1 text-base text-muted-foreground">{w.type}</p>
+                    <a
+                      href={w.cardUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-6 inline-flex w-fit items-center gap-1.5 text-base font-medium text-primary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    >
+                      View Card
+                      <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    </a>
                   </div>
                 </motion.div>
               </Reveal>

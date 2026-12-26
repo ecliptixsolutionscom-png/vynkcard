@@ -31,7 +31,25 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   console.error(consumeLastCapturedError() ?? new Error(`h3 swallowed SSR error: ${body}`));
   return new Response(renderErrorPage(), {
     status: 500,
-    headers: { "content-type": "text/html; charset=utf-8" },
+    headers: withSecurityHeaders({ "content-type": "text/html; charset=utf-8" }),
+  });
+}
+
+function withSecurityHeaders(headers?: HeadersInit): Headers {
+  const next = new Headers(headers);
+  next.set("x-content-type-options", "nosniff");
+  next.set("x-frame-options", "DENY");
+  next.set("referrer-policy", "strict-origin-when-cross-origin");
+  next.set("permissions-policy", "camera=(), microphone=(), geolocation=()");
+  return next;
+}
+
+function secureResponse(response: Response): Response {
+  const headers = withSecurityHeaders(response.headers);
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
   });
 }
 
@@ -49,12 +67,13 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      return secureResponse(normalized);
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
         status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
+        headers: withSecurityHeaders({ "content-type": "text/html; charset=utf-8" }),
       });
     }
   },

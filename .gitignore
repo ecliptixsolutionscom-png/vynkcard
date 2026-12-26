@@ -34,6 +34,15 @@ dist-ssr
 # Environment variables
 .env
 .env.*
+.env.local
+.env.*.local
 !.env.example
 
 vynkcard-hostinger-public_html.zip
+
+# Local card persistence (dev-only, no MySQL)
+.local-cards/
+.local-auth/
+
+# Local admin audit log (dev-only, not for production)
+.local-admin/

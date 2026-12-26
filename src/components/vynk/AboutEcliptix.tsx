@@ -350,7 +350,7 @@ export function AboutEcliptixPage() {
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {technologyCats.map((c, i) => (
               <Reveal key={c.kicker} delay={i * 0.07}>
-                <div className="flex h-full flex-col rounded-3xl border border-border bg-[linear-gradient(160deg,var(--primary),oklch(0.32_0.19_262))] p-6 text-primary-foreground transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-elevated)]">
+                <div className="flex h-full flex-col rounded-3xl border border-border bg-[linear-gradient(160deg,var(--primary),oklch(0.55_0.18_28))] p-6 text-primary-foreground transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-elevated)]">
                   <span className="grid size-11 place-items-center rounded-2xl bg-primary-foreground/10">
                     <c.icon className="size-5" />
                   </span>
@@ -441,7 +441,7 @@ function FinalCta() {
     <section className="pb-14 md:pb-20">
       <Container>
         <Reveal>
-          <div className="gradient-ring relative overflow-hidden rounded-[32px] border border-border bg-[linear-gradient(150deg,var(--primary),oklch(0.477_0.208_262.2))] px-8 py-12 text-primary-foreground md:px-14 md:py-16">
+          <div className="gradient-ring relative overflow-hidden rounded-[32px] border border-border bg-[linear-gradient(150deg,var(--primary),oklch(0.55_0.18_28))] px-8 py-12 text-primary-foreground md:px-14 md:py-16">
             <span className="halo pointer-events-none absolute inset-0" />
             <span className="pointer-events-none absolute -top-32 left-1/3 size-[420px] rounded-full bg-accent/25 blur-[140px]" />
             <div className="relative mx-auto max-w-3xl text-center">

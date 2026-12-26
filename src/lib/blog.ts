@@ -51,7 +51,10 @@ export const articles: Article[] = [
       "Learn how to use a digital business card after events to organize contacts, send better follow-ups and turn quick meetings into leads.",
     primaryKeyword: "digital business card for event follow-up",
     secondaryKeywords: ["event networking", "digital contact sharing", "business networking"],
-    longTailKeywords: ["how to follow up after networking events", "digital business card for conferences"],
+    longTailKeywords: [
+      "how to follow up after networking events",
+      "digital business card for conferences",
+    ],
     searchIntent: "Problem solving",
     targetAudience: "Professionals attending events, conferences and trade shows",
     category: "Digital Networking",
@@ -103,7 +106,10 @@ export const articles: Article[] = [
       "Build a trusted professional digital identity with consistent contact details, brand signals, portfolio links and a digital business card.",
     primaryKeyword: "professional digital identity",
     secondaryKeywords: ["personal branding", "digital business identity", "digital contact card"],
-    longTailKeywords: ["how to build a professional digital identity", "personal branding with digital business card"],
+    longTailKeywords: [
+      "how to build a professional digital identity",
+      "personal branding with digital business card",
+    ],
     searchIntent: "Informational",
     targetAudience: "Professionals improving their personal brand online",
     category: "Personal Branding",
@@ -155,7 +161,10 @@ export const articles: Article[] = [
       "Use WhatsApp to share your digital business card with better context, cleaner previews and faster contact saving after conversations.",
     primaryKeyword: "share digital business card on WhatsApp",
     secondaryKeywords: ["WhatsApp networking", "digital contact sharing", "online business card"],
-    longTailKeywords: ["how to share digital business card on WhatsApp", "WhatsApp business networking card"],
+    longTailKeywords: [
+      "how to share digital business card on WhatsApp",
+      "WhatsApp business networking card",
+    ],
     searchIntent: "How-to",
     targetAudience: "Business owners and professionals using WhatsApp for follow-up",
     category: "Networking",
@@ -164,7 +173,8 @@ export const articles: Article[] = [
       "WhatsApp is powerful for business networking when your card link arrives with context, a clean preview and a clear next step.",
     date: "2026-10-28",
     image: "/blog/share-digital-business-card-whatsapp-photo.png",
-    imageAlt: "Professional sharing a digital business card link in a messaging app on a smartphone",
+    imageAlt:
+      "Professional sharing a digital business card link in a messaging app on a smartphone",
     blocks: [
       {
         type: "p",
@@ -207,7 +217,10 @@ export const articles: Article[] = [
       "See how agencies can use digital business cards to present team members, services, portfolios and client-facing contact links.",
     primaryKeyword: "digital business card for agencies",
     secondaryKeywords: ["agency networking", "digital business identity", "team digital cards"],
-    longTailKeywords: ["digital business card for marketing agencies", "digital contact cards for agency teams"],
+    longTailKeywords: [
+      "digital business card for marketing agencies",
+      "digital contact cards for agency teams",
+    ],
     searchIntent: "Industry use case",
     targetAudience: "Marketing, design, creative and consulting agencies",
     category: "Business Growth",
@@ -258,8 +271,15 @@ export const articles: Article[] = [
     metaDescription:
       "Consultants can use digital business cards to share positioning, expertise, booking links and contact actions in a polished profile.",
     primaryKeyword: "digital business card for consultants",
-    secondaryKeywords: ["consultant digital identity", "professional digital card", "business networking"],
-    longTailKeywords: ["digital business card for business consultants", "online business card for consultants"],
+    secondaryKeywords: [
+      "consultant digital identity",
+      "professional digital card",
+      "business networking",
+    ],
+    longTailKeywords: [
+      "digital business card for business consultants",
+      "online business card for consultants",
+    ],
     searchIntent: "Industry use case",
     targetAudience: "Independent consultants, advisors and service professionals",
     category: "Business Identity",
@@ -311,7 +331,10 @@ export const articles: Article[] = [
       "Entrepreneurs can use digital business cards to share their venture, contact details, pitch links and professional identity faster.",
     primaryKeyword: "digital business card for entrepreneurs",
     secondaryKeywords: ["startup networking", "founder digital identity", "smart business card"],
-    longTailKeywords: ["digital business card for startup founders", "online business card for entrepreneurs"],
+    longTailKeywords: [
+      "digital business card for startup founders",
+      "online business card for entrepreneurs",
+    ],
     searchIntent: "Industry use case",
     targetAudience: "Founders, startup teams and business owners",
     category: "Entrepreneurship",
@@ -320,7 +343,8 @@ export const articles: Article[] = [
       "Entrepreneurs need fast, credible introductions. A digital business card helps founders share their venture and contact actions in one link.",
     date: "2026-10-07",
     image: "/blog/digital-business-card-entrepreneurs-photo.png",
-    imageAlt: "Entrepreneur reviewing a digital business card on a smartphone in a startup workspace",
+    imageAlt:
+      "Entrepreneur reviewing a digital business card on a smartphone in a startup workspace",
     blocks: [
       {
         type: "p",
@@ -363,7 +387,10 @@ export const articles: Article[] = [
       "Learn what a digital business card is, how it works, and why professionals use it to share contacts, QR codes and online identity.",
     primaryKeyword: "digital business card",
     secondaryKeywords: ["digital visiting card", "virtual business card", "online business card"],
-    longTailKeywords: ["what is a digital business card", "digital business card for professionals"],
+    longTailKeywords: [
+      "what is a digital business card",
+      "digital business card for professionals",
+    ],
     searchIntent: "Informational",
     targetAudience: "Professionals comparing modern contact sharing options",
     category: "Digital Networking",
@@ -437,7 +464,11 @@ export const articles: Article[] = [
     metaDescription:
       "Compare the features that make a digital business card useful for professionals, from QR sharing to branding and contact saving.",
     primaryKeyword: "best digital business card for professionals",
-    secondaryKeywords: ["smart business card", "digital contact card", "professional digital identity"],
+    secondaryKeywords: [
+      "smart business card",
+      "digital contact card",
+      "professional digital identity",
+    ],
     longTailKeywords: ["best digital business card features", "professional smart business card"],
     searchIntent: "Commercial investigation",
     targetAudience: "Professionals ready to choose a digital card solution",
@@ -502,8 +533,15 @@ export const articles: Article[] = [
     metaDescription:
       "See how a digital visiting card helps small businesses share contacts, services, WhatsApp links and location in one simple profile.",
     primaryKeyword: "digital visiting card for small business",
-    secondaryKeywords: ["digital business card for small business", "small business branding", "online visiting card"],
-    longTailKeywords: ["digital visiting card for business owners", "online visiting card for small business"],
+    secondaryKeywords: [
+      "digital business card for small business",
+      "small business branding",
+      "online visiting card",
+    ],
+    longTailKeywords: [
+      "digital visiting card for business owners",
+      "online visiting card for small business",
+    ],
     searchIntent: "Problem solving",
     targetAudience: "Small business owners who rely on local leads and referrals",
     category: "Small Business",
@@ -620,8 +658,15 @@ export const articles: Article[] = [
     metaDescription:
       "Discover how real estate agents can use digital business cards for site visits, WhatsApp follow-up, listings and client referrals.",
     primaryKeyword: "digital business card for real estate agents",
-    secondaryKeywords: ["real estate networking", "digital contact card", "WhatsApp business networking"],
-    longTailKeywords: ["digital business card for property consultants", "real estate agent digital visiting card"],
+    secondaryKeywords: [
+      "real estate networking",
+      "digital contact card",
+      "WhatsApp business networking",
+    ],
+    longTailKeywords: [
+      "digital business card for property consultants",
+      "real estate agent digital visiting card",
+    ],
     searchIntent: "Industry use case",
     targetAudience: "Real estate agents, brokers and property consultants",
     category: "Sales & Networking",
@@ -673,7 +718,11 @@ export const articles: Article[] = [
     metaDescription:
       "Learn how doctors and healthcare professionals can use a digital business card for clinic details, appointments and patient contact.",
     primaryKeyword: "digital business card for doctors",
-    secondaryKeywords: ["healthcare digital visiting card", "clinic contact card", "professional digital identity"],
+    secondaryKeywords: [
+      "healthcare digital visiting card",
+      "clinic contact card",
+      "professional digital identity",
+    ],
     longTailKeywords: ["digital visiting card for doctors", "clinic digital contact card"],
     searchIntent: "Industry use case",
     targetAudience: "Doctors, clinics and healthcare professionals",
@@ -727,7 +776,10 @@ export const articles: Article[] = [
       "Freelancers can use a digital business card to share services, portfolios, contact links and a stronger personal brand in one page.",
     primaryKeyword: "digital business card for freelancers",
     secondaryKeywords: ["personal branding", "portfolio link", "online business card"],
-    longTailKeywords: ["digital business card for freelance professionals", "online business card for portfolio"],
+    longTailKeywords: [
+      "digital business card for freelance professionals",
+      "online business card for portfolio",
+    ],
     searchIntent: "Problem solving",
     targetAudience: "Freelancers, creators and independent consultants",
     category: "Personal Branding",
@@ -782,8 +834,15 @@ export const articles: Article[] = [
     metaDescription:
       "Explore how paperless business cards reduce waste, simplify updates and make contact sharing easier for modern professionals.",
     primaryKeyword: "paperless business cards",
-    secondaryKeywords: ["digital business cards", "paperless networking", "modern business networking"],
-    longTailKeywords: ["paperless business card for professionals", "eco friendly digital business card"],
+    secondaryKeywords: [
+      "digital business cards",
+      "paperless networking",
+      "modern business networking",
+    ],
+    longTailKeywords: [
+      "paperless business card for professionals",
+      "eco friendly digital business card",
+    ],
     searchIntent: "Informational",
     targetAudience: "Professionals and businesses reducing print dependency",
     category: "Digital Transformation",
@@ -1693,6 +1752,12 @@ export function getArticle(slug: string): Article | undefined {
   return articles.find((a) => a.slug === slug);
 }
 
+export function getLatestPosts(count = 6): Article[] {
+  return [...articles]
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, count);
+}
+
 export function getRelated(current: Article, count = 3): Article[] {
   const sameCat = articles.filter(
     (a) => a.slug !== current.slug && a.category === current.category,
@@ -1719,14 +1784,13 @@ export function articleText(article: Article): string {
 }
 
 /**
- * Newsletter subscription stub.
- *
- * No newsletter provider is integrated yet, so this deliberately does NOT
- * pretend to send anything. When a provider (e.g. ConvertKit, MailerLite,
- * Brevo/Resend) is connected, implement the call here and return `true` only
- * after a confirmed provider response.
+ * Record newsletter interest through the lead intake endpoint.
  */
-export async function subscribeToNewsletter(_email: string): Promise<boolean> {
-  // TODO(integration): replace with a real provider subscribe call.
-  return true;
+export async function subscribeToNewsletter(email: string): Promise<boolean> {
+  const response = await fetch("/api/lead", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email, source: "newsletter" }),
+  });
+  return response.ok;
 }

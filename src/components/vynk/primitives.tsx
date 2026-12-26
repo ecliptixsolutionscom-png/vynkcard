@@ -9,7 +9,9 @@ export function Container({
   children: ReactNode;
   className?: string;
 }) {
-  return <div className={`mx-auto w-full max-w-[1280px] px-6 lg:px-10 ${className}`}>{children}</div>;
+  return (
+    <div className={`mx-auto w-full max-w-[1280px] px-6 lg:px-10 ${className}`}>{children}</div>
+  );
 }
 
 export function Section({
@@ -56,8 +58,8 @@ export function Reveal({
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/60 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.22em] text-primary uppercase">
-      <span className="size-1.5 rounded-full bg-primary" />
+    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/55 px-4 py-2 text-xs font-semibold tracking-[0.24em] text-accent uppercase">
+      <span className="size-1.5 rounded-full bg-accent" />
       {children}
     </span>
   );
@@ -77,11 +79,11 @@ export function SectionHeading({
   return (
     <Reveal className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-2xl"}>
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="mt-4 text-[2rem] leading-[1.08] font-semibold text-balance sm:text-5xl md:text-[3.5rem]">
+      <h2 className="mt-5 font-editorial text-[2.5rem] leading-[0.96] font-medium text-balance sm:text-6xl md:text-[4.75rem]">
         {title}
       </h2>
       {subtitle ? (
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">{subtitle}</p>
+        <p className="mt-5 text-lg leading-relaxed text-muted-foreground md:text-xl">{subtitle}</p>
       ) : null}
     </Reveal>
   );
@@ -104,7 +106,11 @@ export function SpotlightCard({
       onMouseMove={(e) => {
         const r = ref.current?.getBoundingClientRect();
         if (!r) return;
-        setPos({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100, on: true });
+        setPos({
+          x: ((e.clientX - r.left) / r.width) * 100,
+          y: ((e.clientY - r.top) / r.height) * 100,
+          on: true,
+        });
       }}
       onMouseLeave={() => setPos((p) => ({ ...p, on: false }))}
       className={`group relative overflow-hidden rounded-3xl border border-border bg-card/40 p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/35 hover:shadow-[var(--shadow-elevated)] ${className}`}
@@ -122,7 +128,13 @@ export function SpotlightCard({
 }
 
 /** Button-sized wrapper that magnetically follows the cursor. */
-export function Magnetic({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function Magnetic({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [d, setD] = useState({ x: 0, y: 0 });
   return (
@@ -133,7 +145,10 @@ export function Magnetic({ children, className = "" }: { children: ReactNode; cl
       onMouseMove={(e) => {
         const r = ref.current?.getBoundingClientRect();
         if (!r) return;
-        setD({ x: (e.clientX - (r.left + r.width / 2)) * 0.22, y: (e.clientY - (r.top + r.height / 2)) * 0.3 });
+        setD({
+          x: (e.clientX - (r.left + r.width / 2)) * 0.22,
+          y: (e.clientY - (r.top + r.height / 2)) * 0.3,
+        });
       }}
       onMouseLeave={() => setD({ x: 0, y: 0 })}
       className={`inline-block ${className}`}
@@ -184,7 +199,10 @@ export function Counter({
   return (
     <span ref={ref}>
       {prefix}
-      {n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
+      {n.toLocaleString("en-US", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      })}
       {suffix}
     </span>
   );

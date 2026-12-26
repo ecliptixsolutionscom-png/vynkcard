@@ -1,57 +1,130 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import type { Json } from "@/integrations/supabase/types";
+import { submissionSchema } from "@/lib/onboarding-submit.server";
+import { getFormPackage } from "@/lib/form-packages";
 
-const submissionSchema = z.object({
-  fields: z.record(z.string()).default({}),
-  services: z
-    .array(z.record(z.string()))
-    .default([{ title: "", description: "", icon: "" }]),
-  products: z
-    .array(z.record(z.string()))
-    .default([{ name: "", price: "", description: "", buyLink: "" }]),
-  projects: z
-    .array(z.record(z.string()))
-    .default([{ name: "", description: "", link: "" }]),
-  gallery: z.array(z.string()).default([]),
-  downloads: z.array(z.string()).default([]),
-  theme: z.string().default("corporate"),
-  features: z.array(z.string()).default([]),
-  plan: z.string().default("professional"),
+type RuntimeEnv = Record<string, string | undefined>;
+
+function getRuntimeEnv(): RuntimeEnv {
+  const cloudflareEnv = (globalThis as { __env__?: RuntimeEnv }).__env__;
+  return cloudflareEnv ?? process.env;
+}
+
+const paymentOrderSchema = z.object({
+  plan: z.string(),
 });
 
-export const submitApplication = createServerFn({ method: "POST" })
-  .inputValidator((data) => submissionSchema.parse(data))
+export const createRazorpayOrder = createServerFn({ method: "POST" })
+  .validator((data) => paymentOrderSchema.parse(data))
   .handler(async ({ data }) => {
-    // Short, human-friendly reference code: VYNK-XXXXX
-    const code =
-      "VYNK-" +
-      Math.random().toString(36).slice(2, 7).toUpperCase();
+    try {
+      const plan = getFormPackage(data.plan);
+      if (!plan) return { success: false as const, message: "Selected plan is not available." };
 
-    const { createClient } = await import("@supabase/supabase-js");
-    type Database = import("@/integrations/supabase/types").Database;
+      const env = getRuntimeEnv();
+      const keyId = env["RAZORPAY_KEY_ID"];
+      const keySecret = env["RAZORPAY_KEY_SECRET"];
 
-    const supabasePublic = createClient<Database>(
-      process.env["SUPABASE_URL"]!,
-      process.env["SUPABASE_PUBLISHABLE_KEY"]!,
-      {
-        auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
-      },
-    );
+      if (!keyId || !keySecret) {
+        return {
+          success: false as const,
+          message:
+            "Razorpay is not configured. Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET to .env.local.",
+        };
+      }
 
-    const { error } = await supabasePublic.from("applications").insert({
-      application_code: code,
-      payload: data as unknown as Json,
-      plan: data.plan,
-      theme: data.theme,
-      features: data.features,
-      status: "submitted",
-    });
+      const receipt = `vynk_${data.plan}_${Date.now()}`.slice(0, 40);
+      const response = await fetch("https://api.razorpay.com/v1/orders", {
+        method: "POST",
+        headers: {
+          authorization: `Basic ${btoa(`${keyId}:${keySecret}`)}`,
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          amount: plan.amountPaise,
+          currency: "INR",
+          receipt,
+        }),
+      });
 
-    if (error) {
-      console.error("[onboarding] insert failed", error.message);
+      if (!response.ok) {
+        return {
+          success: false as const,
+          message: "Could not create Razorpay payment order.",
+        };
+      }
+
+      const order = (await response.json()) as { id: string; amount: number; currency: string };
+      return {
+        success: true as const,
+        keyId,
+        orderId: order.id,
+        amount: order.amount,
+        currency: order.currency,
+      };
+    } catch {
+      return {
+        success: false as const,
+        message: "Could not create Razorpay payment order.",
+      };
+    }
+  });
+
+const paymentVerificationSchema = z.object({
+  orderId: z.string(),
+  paymentId: z.string(),
+  signature: z.string(),
+});
+
+export const verifyRazorpayPaymentFn = createServerFn({ method: "POST" })
+  .validator((data) => paymentVerificationSchema.parse(data))
+  .handler(async ({ data }) => {
+    try {
+      const { verifyRazorpayPayment } = await import("@/lib/onboarding-submit.server");
+      await verifyRazorpayPayment({
+        provider: "razorpay",
+        ...data,
+        amount: 0,
+        currency: "INR",
+        status: "paid",
+      });
+
+      const env = getRuntimeEnv();
+      const keyId = env["RAZORPAY_KEY_ID"];
+      const keySecret = env["RAZORPAY_KEY_SECRET"];
+      if (!keyId || !keySecret) throw new Error("Razorpay is not configured.");
+
+      const response = await fetch(
+        `https://api.razorpay.com/v1/payments/${encodeURIComponent(data.paymentId)}`,
+        {
+          headers: { authorization: `Basic ${btoa(`${keyId}:${keySecret}`)}` },
+        },
+      );
+      const payment = response.ok
+        ? ((await response.json()) as { order_id?: string; status?: string })
+        : null;
+      if (
+        !payment ||
+        payment.order_id !== data.orderId ||
+        !["authorized", "captured"].includes(payment.status ?? "")
+      ) {
+        throw new Error("Razorpay payment was not confirmed.");
+      }
+
+      return { success: true as const };
+    } catch {
+      return { success: false as const, message: "Payment could not be verified." };
+    }
+  });
+
+export const submitApplication = createServerFn({ method: "POST" })
+  .validator((data) => submissionSchema.parse(data))
+  .handler(async ({ data }) => {
+    try {
+      const { saveApplication } = await import("@/lib/onboarding-submit.server");
+      return await saveApplication(data);
+    } catch (error) {
+      console.error("[onboarding] insert failed", error);
       throw new Error("Could not submit your application. Please try again.");
     }
-
-    return { applicationCode: code, status: "submitted" as const };
   });

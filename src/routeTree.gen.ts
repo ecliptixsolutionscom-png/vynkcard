@@ -11,9 +11,54 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SlugRouteImport } from './routes/$slug'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AdminLoginRouteImport } from './routes/admin-login'
+import { Route as AiBuilderRouteImport } from './routes/ai-builder'
+import { Route as CreateRouteImport } from './routes/create'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as VcConsole7f3k92RouteImport } from './routes/vc-console-7f3k92'
+import { Route as AdminActivityRouteImport } from './routes/admin.activity'
+import { Route as AdminAiUsageRouteImport } from './routes/admin.ai-usage'
+import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
+import { Route as AdminAssetsRouteImport } from './routes/admin.assets'
+import { Route as AdminCardsRouteImport } from './routes/admin.cards'
+import { Route as AdminCustomersRouteImport } from './routes/admin.customers'
+import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
+import { Route as AdminPaymentsRouteImport } from './routes/admin.payments'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as ApiCreateCardRouteImport } from './routes/api/create-card'
+import { Route as ApiLeadRouteImport } from './routes/api/lead'
+import { Route as ApiRazorpayWebhookRouteImport } from './routes/api/razorpay-webhook'
+import { Route as ApiSubmitApplicationRouteImport } from './routes/api/submit-application'
+import { Route as ApiTrackCardRouteImport } from './routes/api/track-card'
+import { Route as ApiUploadAssetRouteImport } from './routes/api/upload-asset'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as CardSlugRouteImport } from './routes/card.$slug'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
+import { Route as DashboardSectionRouteImport } from './routes/dashboard.$section'
+import { Route as DashboardCardRouteImport } from './routes/dashboard.card'
+import { Route as VcConsole7f3k92IndexRouteImport } from './routes/vc-console-7f3k92.index'
+import { Route as VcConsole7f3k92ActivityRouteImport } from './routes/vc-console-7f3k92.activity'
+import { Route as VcConsole7f3k92AiUsageRouteImport } from './routes/vc-console-7f3k92.ai-usage'
+import { Route as VcConsole7f3k92AnalyticsRouteImport } from './routes/vc-console-7f3k92.analytics'
+import { Route as VcConsole7f3k92AssetsRouteImport } from './routes/vc-console-7f3k92.assets'
+import { Route as VcConsole7f3k92CardsRouteImport } from './routes/vc-console-7f3k92.cards'
+import { Route as VcConsole7f3k92CustomersRouteImport } from './routes/vc-console-7f3k92.customers'
+import { Route as VcConsole7f3k92LeadsRouteImport } from './routes/vc-console-7f3k92.leads'
+import { Route as VcConsole7f3k92PaymentsRouteImport } from './routes/vc-console-7f3k92.payments'
+import { Route as VcConsole7f3k92SettingsRouteImport } from './routes/vc-console-7f3k92.settings'
+import { Route as ApiAssetIdRouteImport } from './routes/api/asset.$id'
+import { Route as DashboardCardIndexRouteImport } from './routes/dashboard.card.index'
+import { Route as DashboardCardEditRouteImport } from './routes/dashboard.card.edit'
+import { Route as VcConsole7f3k92CardsCardIdRouteImport } from './routes/vc-console-7f3k92.cards.$cardId'
+import { Route as VcConsole7f3k92CustomersCustomerIdRouteImport } from './routes/vc-console-7f3k92.customers.$customerId'
+import { Route as VcConsole7f3k92PaymentsPaymentIdRouteImport } from './routes/vc-console-7f3k92.payments.$paymentId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -25,9 +70,134 @@ const SlugRoute = SlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin-login',
+  path: '/admin-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiBuilderRoute = AiBuilderRouteImport.update({
+  id: '/ai-builder',
+  path: '/ai-builder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateRoute = CreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VcConsole7f3k92Route = VcConsole7f3k92RouteImport.update({
+  id: '/vc-console-7f3k92',
+  path: '/vc-console-7f3k92',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminActivityRoute = AdminActivityRouteImport.update({
+  id: '/activity',
+  path: '/activity',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAiUsageRoute = AdminAiUsageRouteImport.update({
+  id: '/ai-usage',
+  path: '/ai-usage',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAssetsRoute = AdminAssetsRouteImport.update({
+  id: '/assets',
+  path: '/assets',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCardsRoute = AdminCardsRouteImport.update({
+  id: '/cards',
+  path: '/cards',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCustomersRoute = AdminCustomersRouteImport.update({
+  id: '/customers',
+  path: '/customers',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLeadsRoute = AdminLeadsRouteImport.update({
+  id: '/leads',
+  path: '/leads',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPaymentsRoute = AdminPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const ApiCreateCardRoute = ApiCreateCardRouteImport.update({
+  id: '/api/create-card',
+  path: '/api/create-card',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLeadRoute = ApiLeadRouteImport.update({
+  id: '/api/lead',
+  path: '/api/lead',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRazorpayWebhookRoute = ApiRazorpayWebhookRouteImport.update({
+  id: '/api/razorpay-webhook',
+  path: '/api/razorpay-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSubmitApplicationRoute = ApiSubmitApplicationRouteImport.update({
+  id: '/api/submit-application',
+  path: '/api/submit-application',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTrackCardRoute = ApiTrackCardRouteImport.update({
+  id: '/api/track-card',
+  path: '/api/track-card',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUploadAssetRoute = ApiUploadAssetRouteImport.update({
+  id: '/api/upload-asset',
+  path: '/api/upload-asset',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -40,43 +210,446 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CardSlugRoute = CardSlugRouteImport.update({
+  id: '/card/$slug',
+  path: '/card/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSectionRoute = DashboardSectionRouteImport.update({
+  id: '/$section',
+  path: '/$section',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCardRoute = DashboardCardRouteImport.update({
+  id: '/card',
+  path: '/card',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const VcConsole7f3k92IndexRoute = VcConsole7f3k92IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => VcConsole7f3k92Route,
+} as any)
+const VcConsole7f3k92ActivityRoute = VcConsole7f3k92ActivityRouteImport.update({
+  id: '/activity',
+  path: '/activity',
+  getParentRoute: () => VcConsole7f3k92Route,
+} as any)
+const VcConsole7f3k92AiUsageRoute = VcConsole7f3k92AiUsageRouteImport.update({
+  id: '/ai-usage',
+  path: '/ai-usage',
+  getParentRoute: () => VcConsole7f3k92Route,
+} as any)
+const VcConsole7f3k92AnalyticsRoute =
+  VcConsole7f3k92AnalyticsRouteImport.update({
+    id: '/analytics',
+    path: '/analytics',
+    getParentRoute: () => VcConsole7f3k92Route,
+  } as any)
+const VcConsole7f3k92AssetsRoute = VcConsole7f3k92AssetsRouteImport.update({
+  id: '/assets',
+  path: '/assets',
+  getParentRoute: () => VcConsole7f3k92Route,
+} as any)
+const VcConsole7f3k92CardsRoute = VcConsole7f3k92CardsRouteImport.update({
+  id: '/cards',
+  path: '/cards',
+  getParentRoute: () => VcConsole7f3k92Route,
+} as any)
+const VcConsole7f3k92CustomersRoute =
+  VcConsole7f3k92CustomersRouteImport.update({
+    id: '/customers',
+    path: '/customers',
+    getParentRoute: () => VcConsole7f3k92Route,
+  } as any)
+const VcConsole7f3k92LeadsRoute = VcConsole7f3k92LeadsRouteImport.update({
+  id: '/leads',
+  path: '/leads',
+  getParentRoute: () => VcConsole7f3k92Route,
+} as any)
+const VcConsole7f3k92PaymentsRoute = VcConsole7f3k92PaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => VcConsole7f3k92Route,
+} as any)
+const VcConsole7f3k92SettingsRoute = VcConsole7f3k92SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => VcConsole7f3k92Route,
+} as any)
+const ApiAssetIdRoute = ApiAssetIdRouteImport.update({
+  id: '/api/asset/$id',
+  path: '/api/asset/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardCardIndexRoute = DashboardCardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardCardRoute,
+} as any)
+const DashboardCardEditRoute = DashboardCardEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => DashboardCardRoute,
+} as any)
+const VcConsole7f3k92CardsCardIdRoute =
+  VcConsole7f3k92CardsCardIdRouteImport.update({
+    id: '/$cardId',
+    path: '/$cardId',
+    getParentRoute: () => VcConsole7f3k92CardsRoute,
+  } as any)
+const VcConsole7f3k92CustomersCustomerIdRoute =
+  VcConsole7f3k92CustomersCustomerIdRouteImport.update({
+    id: '/$customerId',
+    path: '/$customerId',
+    getParentRoute: () => VcConsole7f3k92CustomersRoute,
+  } as any)
+const VcConsole7f3k92PaymentsPaymentIdRoute =
+  VcConsole7f3k92PaymentsPaymentIdRouteImport.update({
+    id: '/$paymentId',
+    path: '/$paymentId',
+    getParentRoute: () => VcConsole7f3k92PaymentsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/admin-login': typeof AdminLoginRoute
+  '/ai-builder': typeof AiBuilderRoute
+  '/create': typeof CreateRoute
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/signup': typeof SignupRoute
+  '/vc-console-7f3k92': typeof VcConsole7f3k92RouteWithChildren
+  '/admin/activity': typeof AdminActivityRoute
+  '/admin/ai-usage': typeof AdminAiUsageRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/assets': typeof AdminAssetsRoute
+  '/admin/cards': typeof AdminCardsRoute
+  '/admin/customers': typeof AdminCustomersRoute
+  '/admin/leads': typeof AdminLeadsRoute
+  '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/api/create-card': typeof ApiCreateCardRoute
+  '/api/lead': typeof ApiLeadRoute
+  '/api/razorpay-webhook': typeof ApiRazorpayWebhookRoute
+  '/api/submit-application': typeof ApiSubmitApplicationRoute
+  '/api/track-card': typeof ApiTrackCardRoute
+  '/api/upload-asset': typeof ApiUploadAssetRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/card/$slug': typeof CardSlugRoute
+  '/dashboard/$section': typeof DashboardSectionRoute
+  '/dashboard/card': typeof DashboardCardRouteWithChildren
+  '/vc-console-7f3k92/activity': typeof VcConsole7f3k92ActivityRoute
+  '/vc-console-7f3k92/ai-usage': typeof VcConsole7f3k92AiUsageRoute
+  '/vc-console-7f3k92/analytics': typeof VcConsole7f3k92AnalyticsRoute
+  '/vc-console-7f3k92/assets': typeof VcConsole7f3k92AssetsRoute
+  '/vc-console-7f3k92/cards': typeof VcConsole7f3k92CardsRouteWithChildren
+  '/vc-console-7f3k92/customers': typeof VcConsole7f3k92CustomersRouteWithChildren
+  '/vc-console-7f3k92/leads': typeof VcConsole7f3k92LeadsRoute
+  '/vc-console-7f3k92/payments': typeof VcConsole7f3k92PaymentsRouteWithChildren
+  '/vc-console-7f3k92/settings': typeof VcConsole7f3k92SettingsRoute
   '/blog/': typeof BlogIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/vc-console-7f3k92/': typeof VcConsole7f3k92IndexRoute
+  '/api/asset/$id': typeof ApiAssetIdRoute
+  '/dashboard/card/edit': typeof DashboardCardEditRoute
+  '/vc-console-7f3k92/cards/$cardId': typeof VcConsole7f3k92CardsCardIdRoute
+  '/vc-console-7f3k92/customers/$customerId': typeof VcConsole7f3k92CustomersCustomerIdRoute
+  '/vc-console-7f3k92/payments/$paymentId': typeof VcConsole7f3k92PaymentsPaymentIdRoute
+  '/dashboard/card/': typeof DashboardCardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/admin-login': typeof AdminLoginRoute
+  '/ai-builder': typeof AiBuilderRoute
+  '/create': typeof CreateRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/signup': typeof SignupRoute
+  '/admin/activity': typeof AdminActivityRoute
+  '/admin/ai-usage': typeof AdminAiUsageRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/assets': typeof AdminAssetsRoute
+  '/admin/cards': typeof AdminCardsRoute
+  '/admin/customers': typeof AdminCustomersRoute
+  '/admin/leads': typeof AdminLeadsRoute
+  '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/api/create-card': typeof ApiCreateCardRoute
+  '/api/lead': typeof ApiLeadRoute
+  '/api/razorpay-webhook': typeof ApiRazorpayWebhookRoute
+  '/api/submit-application': typeof ApiSubmitApplicationRoute
+  '/api/track-card': typeof ApiTrackCardRoute
+  '/api/upload-asset': typeof ApiUploadAssetRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/card/$slug': typeof CardSlugRoute
+  '/dashboard/$section': typeof DashboardSectionRoute
+  '/vc-console-7f3k92/activity': typeof VcConsole7f3k92ActivityRoute
+  '/vc-console-7f3k92/ai-usage': typeof VcConsole7f3k92AiUsageRoute
+  '/vc-console-7f3k92/analytics': typeof VcConsole7f3k92AnalyticsRoute
+  '/vc-console-7f3k92/assets': typeof VcConsole7f3k92AssetsRoute
+  '/vc-console-7f3k92/cards': typeof VcConsole7f3k92CardsRouteWithChildren
+  '/vc-console-7f3k92/customers': typeof VcConsole7f3k92CustomersRouteWithChildren
+  '/vc-console-7f3k92/leads': typeof VcConsole7f3k92LeadsRoute
+  '/vc-console-7f3k92/payments': typeof VcConsole7f3k92PaymentsRouteWithChildren
+  '/vc-console-7f3k92/settings': typeof VcConsole7f3k92SettingsRoute
   '/blog': typeof BlogIndexRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/vc-console-7f3k92': typeof VcConsole7f3k92IndexRoute
+  '/api/asset/$id': typeof ApiAssetIdRoute
+  '/dashboard/card/edit': typeof DashboardCardEditRoute
+  '/vc-console-7f3k92/cards/$cardId': typeof VcConsole7f3k92CardsCardIdRoute
+  '/vc-console-7f3k92/customers/$customerId': typeof VcConsole7f3k92CustomersCustomerIdRoute
+  '/vc-console-7f3k92/payments/$paymentId': typeof VcConsole7f3k92PaymentsPaymentIdRoute
+  '/dashboard/card': typeof DashboardCardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/admin-login': typeof AdminLoginRoute
+  '/ai-builder': typeof AiBuilderRoute
+  '/create': typeof CreateRoute
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/signup': typeof SignupRoute
+  '/vc-console-7f3k92': typeof VcConsole7f3k92RouteWithChildren
+  '/admin/activity': typeof AdminActivityRoute
+  '/admin/ai-usage': typeof AdminAiUsageRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/assets': typeof AdminAssetsRoute
+  '/admin/cards': typeof AdminCardsRoute
+  '/admin/customers': typeof AdminCustomersRoute
+  '/admin/leads': typeof AdminLeadsRoute
+  '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/api/create-card': typeof ApiCreateCardRoute
+  '/api/lead': typeof ApiLeadRoute
+  '/api/razorpay-webhook': typeof ApiRazorpayWebhookRoute
+  '/api/submit-application': typeof ApiSubmitApplicationRoute
+  '/api/track-card': typeof ApiTrackCardRoute
+  '/api/upload-asset': typeof ApiUploadAssetRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/card/$slug': typeof CardSlugRoute
+  '/dashboard/$section': typeof DashboardSectionRoute
+  '/dashboard/card': typeof DashboardCardRouteWithChildren
+  '/vc-console-7f3k92/activity': typeof VcConsole7f3k92ActivityRoute
+  '/vc-console-7f3k92/ai-usage': typeof VcConsole7f3k92AiUsageRoute
+  '/vc-console-7f3k92/analytics': typeof VcConsole7f3k92AnalyticsRoute
+  '/vc-console-7f3k92/assets': typeof VcConsole7f3k92AssetsRoute
+  '/vc-console-7f3k92/cards': typeof VcConsole7f3k92CardsRouteWithChildren
+  '/vc-console-7f3k92/customers': typeof VcConsole7f3k92CustomersRouteWithChildren
+  '/vc-console-7f3k92/leads': typeof VcConsole7f3k92LeadsRoute
+  '/vc-console-7f3k92/payments': typeof VcConsole7f3k92PaymentsRouteWithChildren
+  '/vc-console-7f3k92/settings': typeof VcConsole7f3k92SettingsRoute
   '/blog/': typeof BlogIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/vc-console-7f3k92/': typeof VcConsole7f3k92IndexRoute
+  '/api/asset/$id': typeof ApiAssetIdRoute
+  '/dashboard/card/edit': typeof DashboardCardEditRoute
+  '/vc-console-7f3k92/cards/$cardId': typeof VcConsole7f3k92CardsCardIdRoute
+  '/vc-console-7f3k92/customers/$customerId': typeof VcConsole7f3k92CustomersCustomerIdRoute
+  '/vc-console-7f3k92/payments/$paymentId': typeof VcConsole7f3k92PaymentsPaymentIdRoute
+  '/dashboard/card/': typeof DashboardCardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$slug' | '/onboarding' | '/blog/$slug' | '/blog/'
+  fullPaths:
+    | '/'
+    | '/$slug'
+    | '/admin'
+    | '/admin-login'
+    | '/ai-builder'
+    | '/create'
+    | '/dashboard'
+    | '/forgot-password'
+    | '/login'
+    | '/onboarding'
+    | '/reset-password'
+    | '/signup'
+    | '/vc-console-7f3k92'
+    | '/admin/activity'
+    | '/admin/ai-usage'
+    | '/admin/analytics'
+    | '/admin/assets'
+    | '/admin/cards'
+    | '/admin/customers'
+    | '/admin/leads'
+    | '/admin/payments'
+    | '/admin/settings'
+    | '/api/create-card'
+    | '/api/lead'
+    | '/api/razorpay-webhook'
+    | '/api/submit-application'
+    | '/api/track-card'
+    | '/api/upload-asset'
+    | '/blog/$slug'
+    | '/card/$slug'
+    | '/dashboard/$section'
+    | '/dashboard/card'
+    | '/vc-console-7f3k92/activity'
+    | '/vc-console-7f3k92/ai-usage'
+    | '/vc-console-7f3k92/analytics'
+    | '/vc-console-7f3k92/assets'
+    | '/vc-console-7f3k92/cards'
+    | '/vc-console-7f3k92/customers'
+    | '/vc-console-7f3k92/leads'
+    | '/vc-console-7f3k92/payments'
+    | '/vc-console-7f3k92/settings'
+    | '/blog/'
+    | '/dashboard/'
+    | '/vc-console-7f3k92/'
+    | '/api/asset/$id'
+    | '/dashboard/card/edit'
+    | '/vc-console-7f3k92/cards/$cardId'
+    | '/vc-console-7f3k92/customers/$customerId'
+    | '/vc-console-7f3k92/payments/$paymentId'
+    | '/dashboard/card/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$slug' | '/onboarding' | '/blog/$slug' | '/blog'
-  id: '__root__' | '/' | '/$slug' | '/onboarding' | '/blog/$slug' | '/blog/'
+  to:
+    | '/'
+    | '/$slug'
+    | '/admin'
+    | '/admin-login'
+    | '/ai-builder'
+    | '/create'
+    | '/forgot-password'
+    | '/login'
+    | '/onboarding'
+    | '/reset-password'
+    | '/signup'
+    | '/admin/activity'
+    | '/admin/ai-usage'
+    | '/admin/analytics'
+    | '/admin/assets'
+    | '/admin/cards'
+    | '/admin/customers'
+    | '/admin/leads'
+    | '/admin/payments'
+    | '/admin/settings'
+    | '/api/create-card'
+    | '/api/lead'
+    | '/api/razorpay-webhook'
+    | '/api/submit-application'
+    | '/api/track-card'
+    | '/api/upload-asset'
+    | '/blog/$slug'
+    | '/card/$slug'
+    | '/dashboard/$section'
+    | '/vc-console-7f3k92/activity'
+    | '/vc-console-7f3k92/ai-usage'
+    | '/vc-console-7f3k92/analytics'
+    | '/vc-console-7f3k92/assets'
+    | '/vc-console-7f3k92/cards'
+    | '/vc-console-7f3k92/customers'
+    | '/vc-console-7f3k92/leads'
+    | '/vc-console-7f3k92/payments'
+    | '/vc-console-7f3k92/settings'
+    | '/blog'
+    | '/dashboard'
+    | '/vc-console-7f3k92'
+    | '/api/asset/$id'
+    | '/dashboard/card/edit'
+    | '/vc-console-7f3k92/cards/$cardId'
+    | '/vc-console-7f3k92/customers/$customerId'
+    | '/vc-console-7f3k92/payments/$paymentId'
+    | '/dashboard/card'
+  id:
+    | '__root__'
+    | '/'
+    | '/$slug'
+    | '/admin'
+    | '/admin-login'
+    | '/ai-builder'
+    | '/create'
+    | '/dashboard'
+    | '/forgot-password'
+    | '/login'
+    | '/onboarding'
+    | '/reset-password'
+    | '/signup'
+    | '/vc-console-7f3k92'
+    | '/admin/activity'
+    | '/admin/ai-usage'
+    | '/admin/analytics'
+    | '/admin/assets'
+    | '/admin/cards'
+    | '/admin/customers'
+    | '/admin/leads'
+    | '/admin/payments'
+    | '/admin/settings'
+    | '/api/create-card'
+    | '/api/lead'
+    | '/api/razorpay-webhook'
+    | '/api/submit-application'
+    | '/api/track-card'
+    | '/api/upload-asset'
+    | '/blog/$slug'
+    | '/card/$slug'
+    | '/dashboard/$section'
+    | '/dashboard/card'
+    | '/vc-console-7f3k92/activity'
+    | '/vc-console-7f3k92/ai-usage'
+    | '/vc-console-7f3k92/analytics'
+    | '/vc-console-7f3k92/assets'
+    | '/vc-console-7f3k92/cards'
+    | '/vc-console-7f3k92/customers'
+    | '/vc-console-7f3k92/leads'
+    | '/vc-console-7f3k92/payments'
+    | '/vc-console-7f3k92/settings'
+    | '/blog/'
+    | '/dashboard/'
+    | '/vc-console-7f3k92/'
+    | '/api/asset/$id'
+    | '/dashboard/card/edit'
+    | '/vc-console-7f3k92/cards/$cardId'
+    | '/vc-console-7f3k92/customers/$customerId'
+    | '/vc-console-7f3k92/payments/$paymentId'
+    | '/dashboard/card/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SlugRoute: typeof SlugRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  AdminLoginRoute: typeof AdminLoginRoute
+  AiBuilderRoute: typeof AiBuilderRoute
+  CreateRoute: typeof CreateRoute
+  DashboardRoute: typeof DashboardRouteWithChildren
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  LoginRoute: typeof LoginRoute
   OnboardingRoute: typeof OnboardingRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SignupRoute: typeof SignupRoute
+  VcConsole7f3k92Route: typeof VcConsole7f3k92RouteWithChildren
+  ApiCreateCardRoute: typeof ApiCreateCardRoute
+  ApiLeadRoute: typeof ApiLeadRoute
+  ApiRazorpayWebhookRoute: typeof ApiRazorpayWebhookRoute
+  ApiSubmitApplicationRoute: typeof ApiSubmitApplicationRoute
+  ApiTrackCardRoute: typeof ApiTrackCardRoute
+  ApiUploadAssetRoute: typeof ApiUploadAssetRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  CardSlugRoute: typeof CardSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  ApiAssetIdRoute: typeof ApiAssetIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -95,11 +668,186 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-login': {
+      id: '/admin-login'
+      path: '/admin-login'
+      fullPath: '/admin-login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-builder': {
+      id: '/ai-builder'
+      path: '/ai-builder'
+      fullPath: '/ai-builder'
+      preLoaderRoute: typeof AiBuilderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create': {
+      id: '/create'
+      path: '/create'
+      fullPath: '/create'
+      preLoaderRoute: typeof CreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/onboarding': {
       id: '/onboarding'
       path: '/onboarding'
       fullPath: '/onboarding'
       preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vc-console-7f3k92': {
+      id: '/vc-console-7f3k92'
+      path: '/vc-console-7f3k92'
+      fullPath: '/vc-console-7f3k92'
+      preLoaderRoute: typeof VcConsole7f3k92RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/activity': {
+      id: '/admin/activity'
+      path: '/activity'
+      fullPath: '/admin/activity'
+      preLoaderRoute: typeof AdminActivityRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/ai-usage': {
+      id: '/admin/ai-usage'
+      path: '/ai-usage'
+      fullPath: '/admin/ai-usage'
+      preLoaderRoute: typeof AdminAiUsageRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/analytics': {
+      id: '/admin/analytics'
+      path: '/analytics'
+      fullPath: '/admin/analytics'
+      preLoaderRoute: typeof AdminAnalyticsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/assets': {
+      id: '/admin/assets'
+      path: '/assets'
+      fullPath: '/admin/assets'
+      preLoaderRoute: typeof AdminAssetsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/cards': {
+      id: '/admin/cards'
+      path: '/cards'
+      fullPath: '/admin/cards'
+      preLoaderRoute: typeof AdminCardsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/customers': {
+      id: '/admin/customers'
+      path: '/customers'
+      fullPath: '/admin/customers'
+      preLoaderRoute: typeof AdminCustomersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/leads': {
+      id: '/admin/leads'
+      path: '/leads'
+      fullPath: '/admin/leads'
+      preLoaderRoute: typeof AdminLeadsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/payments': {
+      id: '/admin/payments'
+      path: '/payments'
+      fullPath: '/admin/payments'
+      preLoaderRoute: typeof AdminPaymentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/api/create-card': {
+      id: '/api/create-card'
+      path: '/api/create-card'
+      fullPath: '/api/create-card'
+      preLoaderRoute: typeof ApiCreateCardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/lead': {
+      id: '/api/lead'
+      path: '/api/lead'
+      fullPath: '/api/lead'
+      preLoaderRoute: typeof ApiLeadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/razorpay-webhook': {
+      id: '/api/razorpay-webhook'
+      path: '/api/razorpay-webhook'
+      fullPath: '/api/razorpay-webhook'
+      preLoaderRoute: typeof ApiRazorpayWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/submit-application': {
+      id: '/api/submit-application'
+      path: '/api/submit-application'
+      fullPath: '/api/submit-application'
+      preLoaderRoute: typeof ApiSubmitApplicationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/track-card': {
+      id: '/api/track-card'
+      path: '/api/track-card'
+      fullPath: '/api/track-card'
+      preLoaderRoute: typeof ApiTrackCardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/upload-asset': {
+      id: '/api/upload-asset'
+      path: '/api/upload-asset'
+      fullPath: '/api/upload-asset'
+      preLoaderRoute: typeof ApiUploadAssetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -116,15 +864,300 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/card/$slug': {
+      id: '/card/$slug'
+      path: '/card/$slug'
+      fullPath: '/card/$slug'
+      preLoaderRoute: typeof CardSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/$section': {
+      id: '/dashboard/$section'
+      path: '/$section'
+      fullPath: '/dashboard/$section'
+      preLoaderRoute: typeof DashboardSectionRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/card': {
+      id: '/dashboard/card'
+      path: '/card'
+      fullPath: '/dashboard/card'
+      preLoaderRoute: typeof DashboardCardRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/vc-console-7f3k92/': {
+      id: '/vc-console-7f3k92/'
+      path: '/'
+      fullPath: '/vc-console-7f3k92/'
+      preLoaderRoute: typeof VcConsole7f3k92IndexRouteImport
+      parentRoute: typeof VcConsole7f3k92Route
+    }
+    '/vc-console-7f3k92/activity': {
+      id: '/vc-console-7f3k92/activity'
+      path: '/activity'
+      fullPath: '/vc-console-7f3k92/activity'
+      preLoaderRoute: typeof VcConsole7f3k92ActivityRouteImport
+      parentRoute: typeof VcConsole7f3k92Route
+    }
+    '/vc-console-7f3k92/ai-usage': {
+      id: '/vc-console-7f3k92/ai-usage'
+      path: '/ai-usage'
+      fullPath: '/vc-console-7f3k92/ai-usage'
+      preLoaderRoute: typeof VcConsole7f3k92AiUsageRouteImport
+      parentRoute: typeof VcConsole7f3k92Route
+    }
+    '/vc-console-7f3k92/analytics': {
+      id: '/vc-console-7f3k92/analytics'
+      path: '/analytics'
+      fullPath: '/vc-console-7f3k92/analytics'
+      preLoaderRoute: typeof VcConsole7f3k92AnalyticsRouteImport
+      parentRoute: typeof VcConsole7f3k92Route
+    }
+    '/vc-console-7f3k92/assets': {
+      id: '/vc-console-7f3k92/assets'
+      path: '/assets'
+      fullPath: '/vc-console-7f3k92/assets'
+      preLoaderRoute: typeof VcConsole7f3k92AssetsRouteImport
+      parentRoute: typeof VcConsole7f3k92Route
+    }
+    '/vc-console-7f3k92/cards': {
+      id: '/vc-console-7f3k92/cards'
+      path: '/cards'
+      fullPath: '/vc-console-7f3k92/cards'
+      preLoaderRoute: typeof VcConsole7f3k92CardsRouteImport
+      parentRoute: typeof VcConsole7f3k92Route
+    }
+    '/vc-console-7f3k92/customers': {
+      id: '/vc-console-7f3k92/customers'
+      path: '/customers'
+      fullPath: '/vc-console-7f3k92/customers'
+      preLoaderRoute: typeof VcConsole7f3k92CustomersRouteImport
+      parentRoute: typeof VcConsole7f3k92Route
+    }
+    '/vc-console-7f3k92/leads': {
+      id: '/vc-console-7f3k92/leads'
+      path: '/leads'
+      fullPath: '/vc-console-7f3k92/leads'
+      preLoaderRoute: typeof VcConsole7f3k92LeadsRouteImport
+      parentRoute: typeof VcConsole7f3k92Route
+    }
+    '/vc-console-7f3k92/payments': {
+      id: '/vc-console-7f3k92/payments'
+      path: '/payments'
+      fullPath: '/vc-console-7f3k92/payments'
+      preLoaderRoute: typeof VcConsole7f3k92PaymentsRouteImport
+      parentRoute: typeof VcConsole7f3k92Route
+    }
+    '/vc-console-7f3k92/settings': {
+      id: '/vc-console-7f3k92/settings'
+      path: '/settings'
+      fullPath: '/vc-console-7f3k92/settings'
+      preLoaderRoute: typeof VcConsole7f3k92SettingsRouteImport
+      parentRoute: typeof VcConsole7f3k92Route
+    }
+    '/api/asset/$id': {
+      id: '/api/asset/$id'
+      path: '/api/asset/$id'
+      fullPath: '/api/asset/$id'
+      preLoaderRoute: typeof ApiAssetIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/card/': {
+      id: '/dashboard/card/'
+      path: '/'
+      fullPath: '/dashboard/card/'
+      preLoaderRoute: typeof DashboardCardIndexRouteImport
+      parentRoute: typeof DashboardCardRoute
+    }
+    '/dashboard/card/edit': {
+      id: '/dashboard/card/edit'
+      path: '/edit'
+      fullPath: '/dashboard/card/edit'
+      preLoaderRoute: typeof DashboardCardEditRouteImport
+      parentRoute: typeof DashboardCardRoute
+    }
+    '/vc-console-7f3k92/cards/$cardId': {
+      id: '/vc-console-7f3k92/cards/$cardId'
+      path: '/$cardId'
+      fullPath: '/vc-console-7f3k92/cards/$cardId'
+      preLoaderRoute: typeof VcConsole7f3k92CardsCardIdRouteImport
+      parentRoute: typeof VcConsole7f3k92CardsRoute
+    }
+    '/vc-console-7f3k92/customers/$customerId': {
+      id: '/vc-console-7f3k92/customers/$customerId'
+      path: '/$customerId'
+      fullPath: '/vc-console-7f3k92/customers/$customerId'
+      preLoaderRoute: typeof VcConsole7f3k92CustomersCustomerIdRouteImport
+      parentRoute: typeof VcConsole7f3k92CustomersRoute
+    }
+    '/vc-console-7f3k92/payments/$paymentId': {
+      id: '/vc-console-7f3k92/payments/$paymentId'
+      path: '/$paymentId'
+      fullPath: '/vc-console-7f3k92/payments/$paymentId'
+      preLoaderRoute: typeof VcConsole7f3k92PaymentsPaymentIdRouteImport
+      parentRoute: typeof VcConsole7f3k92PaymentsRoute
+    }
   }
 }
+
+interface AdminRouteChildren {
+  AdminActivityRoute: typeof AdminActivityRoute
+  AdminAiUsageRoute: typeof AdminAiUsageRoute
+  AdminAnalyticsRoute: typeof AdminAnalyticsRoute
+  AdminAssetsRoute: typeof AdminAssetsRoute
+  AdminCardsRoute: typeof AdminCardsRoute
+  AdminCustomersRoute: typeof AdminCustomersRoute
+  AdminLeadsRoute: typeof AdminLeadsRoute
+  AdminPaymentsRoute: typeof AdminPaymentsRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminActivityRoute: AdminActivityRoute,
+  AdminAiUsageRoute: AdminAiUsageRoute,
+  AdminAnalyticsRoute: AdminAnalyticsRoute,
+  AdminAssetsRoute: AdminAssetsRoute,
+  AdminCardsRoute: AdminCardsRoute,
+  AdminCustomersRoute: AdminCustomersRoute,
+  AdminLeadsRoute: AdminLeadsRoute,
+  AdminPaymentsRoute: AdminPaymentsRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface DashboardCardRouteChildren {
+  DashboardCardEditRoute: typeof DashboardCardEditRoute
+  DashboardCardIndexRoute: typeof DashboardCardIndexRoute
+}
+
+const DashboardCardRouteChildren: DashboardCardRouteChildren = {
+  DashboardCardEditRoute: DashboardCardEditRoute,
+  DashboardCardIndexRoute: DashboardCardIndexRoute,
+}
+
+const DashboardCardRouteWithChildren = DashboardCardRoute._addFileChildren(
+  DashboardCardRouteChildren,
+)
+
+interface DashboardRouteChildren {
+  DashboardSectionRoute: typeof DashboardSectionRoute
+  DashboardCardRoute: typeof DashboardCardRouteWithChildren
+  DashboardIndexRoute: typeof DashboardIndexRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardSectionRoute: DashboardSectionRoute,
+  DashboardCardRoute: DashboardCardRouteWithChildren,
+  DashboardIndexRoute: DashboardIndexRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
+interface VcConsole7f3k92CardsRouteChildren {
+  VcConsole7f3k92CardsCardIdRoute: typeof VcConsole7f3k92CardsCardIdRoute
+}
+
+const VcConsole7f3k92CardsRouteChildren: VcConsole7f3k92CardsRouteChildren = {
+  VcConsole7f3k92CardsCardIdRoute: VcConsole7f3k92CardsCardIdRoute,
+}
+
+const VcConsole7f3k92CardsRouteWithChildren =
+  VcConsole7f3k92CardsRoute._addFileChildren(VcConsole7f3k92CardsRouteChildren)
+
+interface VcConsole7f3k92CustomersRouteChildren {
+  VcConsole7f3k92CustomersCustomerIdRoute: typeof VcConsole7f3k92CustomersCustomerIdRoute
+}
+
+const VcConsole7f3k92CustomersRouteChildren: VcConsole7f3k92CustomersRouteChildren =
+  {
+    VcConsole7f3k92CustomersCustomerIdRoute:
+      VcConsole7f3k92CustomersCustomerIdRoute,
+  }
+
+const VcConsole7f3k92CustomersRouteWithChildren =
+  VcConsole7f3k92CustomersRoute._addFileChildren(
+    VcConsole7f3k92CustomersRouteChildren,
+  )
+
+interface VcConsole7f3k92PaymentsRouteChildren {
+  VcConsole7f3k92PaymentsPaymentIdRoute: typeof VcConsole7f3k92PaymentsPaymentIdRoute
+}
+
+const VcConsole7f3k92PaymentsRouteChildren: VcConsole7f3k92PaymentsRouteChildren =
+  {
+    VcConsole7f3k92PaymentsPaymentIdRoute:
+      VcConsole7f3k92PaymentsPaymentIdRoute,
+  }
+
+const VcConsole7f3k92PaymentsRouteWithChildren =
+  VcConsole7f3k92PaymentsRoute._addFileChildren(
+    VcConsole7f3k92PaymentsRouteChildren,
+  )
+
+interface VcConsole7f3k92RouteChildren {
+  VcConsole7f3k92ActivityRoute: typeof VcConsole7f3k92ActivityRoute
+  VcConsole7f3k92AiUsageRoute: typeof VcConsole7f3k92AiUsageRoute
+  VcConsole7f3k92AnalyticsRoute: typeof VcConsole7f3k92AnalyticsRoute
+  VcConsole7f3k92AssetsRoute: typeof VcConsole7f3k92AssetsRoute
+  VcConsole7f3k92CardsRoute: typeof VcConsole7f3k92CardsRouteWithChildren
+  VcConsole7f3k92CustomersRoute: typeof VcConsole7f3k92CustomersRouteWithChildren
+  VcConsole7f3k92LeadsRoute: typeof VcConsole7f3k92LeadsRoute
+  VcConsole7f3k92PaymentsRoute: typeof VcConsole7f3k92PaymentsRouteWithChildren
+  VcConsole7f3k92SettingsRoute: typeof VcConsole7f3k92SettingsRoute
+  VcConsole7f3k92IndexRoute: typeof VcConsole7f3k92IndexRoute
+}
+
+const VcConsole7f3k92RouteChildren: VcConsole7f3k92RouteChildren = {
+  VcConsole7f3k92ActivityRoute: VcConsole7f3k92ActivityRoute,
+  VcConsole7f3k92AiUsageRoute: VcConsole7f3k92AiUsageRoute,
+  VcConsole7f3k92AnalyticsRoute: VcConsole7f3k92AnalyticsRoute,
+  VcConsole7f3k92AssetsRoute: VcConsole7f3k92AssetsRoute,
+  VcConsole7f3k92CardsRoute: VcConsole7f3k92CardsRouteWithChildren,
+  VcConsole7f3k92CustomersRoute: VcConsole7f3k92CustomersRouteWithChildren,
+  VcConsole7f3k92LeadsRoute: VcConsole7f3k92LeadsRoute,
+  VcConsole7f3k92PaymentsRoute: VcConsole7f3k92PaymentsRouteWithChildren,
+  VcConsole7f3k92SettingsRoute: VcConsole7f3k92SettingsRoute,
+  VcConsole7f3k92IndexRoute: VcConsole7f3k92IndexRoute,
+}
+
+const VcConsole7f3k92RouteWithChildren = VcConsole7f3k92Route._addFileChildren(
+  VcConsole7f3k92RouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SlugRoute: SlugRoute,
+  AdminRoute: AdminRouteWithChildren,
+  AdminLoginRoute: AdminLoginRoute,
+  AiBuilderRoute: AiBuilderRoute,
+  CreateRoute: CreateRoute,
+  DashboardRoute: DashboardRouteWithChildren,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  LoginRoute: LoginRoute,
   OnboardingRoute: OnboardingRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SignupRoute: SignupRoute,
+  VcConsole7f3k92Route: VcConsole7f3k92RouteWithChildren,
+  ApiCreateCardRoute: ApiCreateCardRoute,
+  ApiLeadRoute: ApiLeadRoute,
+  ApiRazorpayWebhookRoute: ApiRazorpayWebhookRoute,
+  ApiSubmitApplicationRoute: ApiSubmitApplicationRoute,
+  ApiTrackCardRoute: ApiTrackCardRoute,
+  ApiUploadAssetRoute: ApiUploadAssetRoute,
   BlogSlugRoute: BlogSlugRoute,
+  CardSlugRoute: CardSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
+  ApiAssetIdRoute: ApiAssetIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

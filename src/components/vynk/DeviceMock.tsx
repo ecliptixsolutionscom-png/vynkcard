@@ -73,7 +73,7 @@ export function PhoneMock({ float = true }: { float?: boolean }) {
     <motion.div
       animate={float ? { y: [0, -14, 0] } : { y: 0 }}
       transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-      className="gradient-ring relative mx-auto w-[300px] rounded-[2.75rem] border border-border bg-secondary p-3 shadow-[var(--shadow-elevated)]"
+      className="gradient-ring relative mx-auto w-full max-w-[300px] rounded-[2.75rem] border border-border bg-secondary p-3 shadow-[var(--shadow-elevated)]"
     >
       <div className="overflow-hidden rounded-[2.25rem] bg-background">
         <div className="halo relative px-5 pt-8 pb-6 text-center">

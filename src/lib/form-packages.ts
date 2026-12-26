@@ -6,6 +6,7 @@ export type FormPackage = {
   id: string;
   name: string;
   price: string;
+  amountPaise: number;
   period: string;
   description: string;
   features: string[];
@@ -18,6 +19,7 @@ export const formPackages: FormPackage[] = [
     id: "standard",
     name: "Standard Theme",
     price: "₹699",
+    amountPaise: 69900,
     period: "one-time",
     description:
       "A ready-to-use professional theme selected according to your business profession.",
@@ -41,9 +43,9 @@ export const formPackages: FormPackage[] = [
     id: "customized",
     name: "Fully Customized Theme",
     price: "₹999",
+    amountPaise: 99900,
     period: "one-time",
-    description:
-      "A fully personalized Digital Business E-Card tailored to your preferences.",
+    description: "A fully personalized Digital Business E-Card tailored to your preferences.",
     highlight: true,
     features: [
       "Fully Customized Digital Business E-Card",
@@ -65,3 +67,7 @@ export const formPackages: FormPackage[] = [
     ],
   },
 ];
+
+export function getFormPackage(planId: string): FormPackage | undefined {
+  return formPackages.find((plan) => plan.id === planId);
+}

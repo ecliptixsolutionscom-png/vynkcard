@@ -14,11 +14,11 @@ export function Pricing() {
           subtitle="One-time setup includes design, build, revisions and publishing. No editor to learn."
         />
 
-        <div className="mx-auto mt-8 grid max-w-4xl gap-5 md:grid-cols-2">
+        <div className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-5 md:grid-cols-2">
           {formPackages.map((p, i) => (
             <Reveal key={p.id} delay={i * 0.08}>
               <div
-                className={`relative flex h-full flex-col rounded-3xl border p-8 transition-all duration-500 ${
+                className={`relative flex h-full flex-col rounded-3xl border p-5 transition-all duration-500 sm:p-8 ${
                   p.highlight
                     ? "gradient-ring border-primary/40 bg-card/70 shadow-[var(--shadow-elevated)] md:-translate-y-4"
                     : "border-border bg-card/25 hover:-translate-y-1.5 hover:border-primary/30"
@@ -52,9 +52,9 @@ export function Pricing() {
                   asChild
                   variant={p.highlight ? "default" : "outline"}
                   size="lg"
-                  className="mt-8 rounded-2xl"
+                  className="mt-8 h-auto min-h-10 rounded-2xl py-2 text-center whitespace-normal"
                 >
-                  <Link to="/onboarding">Start with {p.name}</Link>
+                  <Link to="/create" search={{ plan: p.id }}>Start with {p.name}</Link>
                 </Button>
               </div>
             </Reveal>
